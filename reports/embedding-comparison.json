@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-12-12T09:39:51.821573+00:00",
+  "documents": 114,
+  "queries": 65,
+  "generated": 0,
+  "warnings": [],
+  "results": [
+    {
+      "key": "bge-m3",
+      "provider": "local",
+      "model": "BAAI/bge-m3",
+      "dimensions": 1024,
+      "embed_ms": 64342,
+      "dense": {
+        "n": 64,
+        "recall@1": 0.828125,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.9140625
+      },
+      "hybrid": {
+        "n": 64,
+        "recall@1": 0.890625,
+        "recall@5": 0.984375,
+        "recall@10": 1.0,
+        "mrr@10": 0.9354166666666667
+      },
+      "queries": 65
+    },
+    {
+      "key": "qwen3-8b",
+      "provider": "openrouter",
+      "model": "qwen/qwen3-embedding-8b",
+      "skipped": "OPENROUTER_API_KEY is not set"
+    },
+    {
+      "key": "voyage-4-large",
+      "provider": "openrouter",
+      "model": "mongodb/voyage-4-large",
+      "skipped": "OPENROUTER_API_KEY is not set"
+    },
+    {
+      "key": "voyage-4",
+      "provider": "openrouter",
+      "model": "mongodb/voyage-4",
+      "skipped": "OPENROUTER_API_KEY is not set"
+    },
+    {
+      "key": "voyage-4-large-direct",
+      "provider": "voyage",
+      "model": "voyage-4-large",
+      "skipped": "VOYAGE_API_KEY is not set"
+    }
+  ]
+}

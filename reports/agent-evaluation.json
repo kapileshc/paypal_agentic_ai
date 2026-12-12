@@ -1,0 +1,696 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "encoder": "BAAI/bge-m3",
+  "corpus_sha256": {
+    "README.md": "b76bd54c9dde826f5b1b1c6248408cd83300af9e80f19930d0fc9e62caafed40",
+    "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md": "8e649748193a3fa9251ddd9433b2b144464717a2c4d7241a7136b6a054c5b5af"
+  },
+  "case_results": [
+    {
+      "kind": "document",
+      "question": "How many schemas should the planner initially see?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "The planner should initially see the top\u202f5 schemas.",
+        "citations": [
+          {
+            "section": "7. Phase 3 \u2014 Tool retrieval and soft routing",
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:166",
+            "passage": "Start with top 5 schemas and at most 20 candidates before final selection as tunable settings. Enforce a schema-token budget as well as a count limit, because individual schemas can be large. Keep policy summaries available without duplicating entire API documentation."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "section": "7. Phase 3 \u2014 Tool retrieval and soft routing",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:166",
+          "passage": "Start with top 5 schemas and at most 20 candidates before final selection as tunable settings. Enforce a schema-token budget as well as a count limit, because individual schemas can be large. Keep policy summaries available without duplicating entire API documentation."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:248",
+          "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+          "passage": "Use configurable initial limits, for example 8 planning iterations, 2 discovery fallbacks, and a request deadline. Long-running provider work may return a request ID and continue asynchronously. Protect both schema context and total context: history, retrieved passages, and tool results still consume tokens."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:162",
+          "section": "7. Phase 3 \u2014 Tool retrieval and soft routing",
+          "passage": "**Goal:** expose only a small relevant set of full schemas per planning step."
+        }
+      ],
+      "expected_evidence": [
+        "Start with top 5 schemas"
+      ],
+      "expected_concepts": [
+        "\\b(5|five)\\b"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "What should happen after a payment times out?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "After a payment times out you should first query the provider\u2019s authoritative status. If the provider\u2019s contract allows a safe same\u2011key retry, you may retry using the original idempotency key; otherwise you must not create a new payment. When the outcome cannot be determined you should suspend the operation for later reconciliation rather than declaring success or failure.",
+        "citations": [
+          {
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:212",
+            "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+            "passage": "PayPal documents that support and retention for `PayPal-Request-Id` vary by API [1]. A local ledger does not replace provider idempotency. A timeout or 5xx can follow a successful external effect: query authoritative status where possible, then use a documented same-key retry only when its contract and retention make that safe. Never blindly generate a fresh key for an uncertain operation. If the outcome cannot be resolved, suspend for reconciliation rather than claiming failure or success."
+          },
+          {
+            "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:224",
+            "passage": "**Exit checks:** no credentials in model context; double submission does not create two logical operation records; simulated timeout after provider acceptance does not cause a fresh payment; changed payload invalidates confirmation; result summaries use verified provider evidence."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:212",
+          "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+          "passage": "PayPal documents that support and retention for `PayPal-Request-Id` vary by API [1]. A local ledger does not replace provider idempotency. A timeout or 5xx can follow a successful external effect: query authoritative status where possible, then use a documented same-key retry only when its contract and retention make that safe. Never blindly generate a fresh key for an uncertain operation. If the outcome cannot be resolved, suspend for reconciliation rather than claiming failure or success."
+        },
+        {
+          "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:188",
+          "passage": "For \u201ctotal sales volume last month,\u201d define the reporting timezone, calendar boundaries, transaction statuses, refunds, pagination, and currency handling. Do not sum different currencies without an explicit conversion policy. For \u201cdispute from user_123,\u201d resolve that application identifier to an authorized provider resource instead of assuming PayPal accepts the same ID."
+        },
+        {
+          "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:224",
+          "passage": "**Exit checks:** no credentials in model context; double submission does not create two logical operation records; simulated timeout after provider acceptance does not cause a fresh payment; changed payload invalidates confirmation; result summaries use verified provider evidence."
+        }
+      ],
+      "expected_evidence": [
+        "then use a documented same-key retry"
+      ],
+      "expected_concepts": [
+        "status|reconcil",
+        "retry|retries|repeating"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "How is an approved action tied to its payload?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "An approved action is bound to the principal, tenant, tool/version, normalized arguments, expiry, and a payload hash (so any material change to the payload invalidates the approval).",
+        "citations": [
+          {
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:204",
+            "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+            "passage": "1. Recheck current principal, tenant, effective scopes, resource ownership, catalog version, and schema.\n2. Apply the confirmation policy. For the prototype, require explicit approval for financial or externally visible mutations.\n3. Bind approval to principal, tenant, tool/version, normalized arguments, expiry, and a payload hash. Any material change invalidates approval.\n4. Atomically claim a durable operation record before dispatch; duplicate workers must not independently initiate the same logical action.\n5. Attach provider idempotency only for operations with verified support. Store its key and validity information with the immutable payload.\n6. Execute with explicit connection/read/overall timeouts, bounded output, pagination rules, and an allowlisted sandbox host.\n7. Persist provider IDs and normalized status. Return evidence for confirmed results; preserve uncertain outcomes as uncertain."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:204",
+          "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+          "passage": "1. Recheck current principal, tenant, effective scopes, resource ownership, catalog version, and schema.\n2. Apply the confirmation policy. For the prototype, require explicit approval for financial or externally visible mutations.\n3. Bind approval to principal, tenant, tool/version, normalized arguments, expiry, and a payload hash. Any material change invalidates approval.\n4. Atomically claim a durable operation record before dispatch; duplicate workers must not independently initiate the same logical action.\n5. Attach provider idempotency only for operations with verified support. Store its key and validity information with the immutable payload.\n6. Execute with explicit connection/read/overall timeouts, bounded output, pagination rules, and an allowlisted sandbox host.\n7. Persist provider IDs and normalized status. Return evidence for confirmed results; preserve uncertain outcomes as uncertain."
+        },
+        {
+          "section": "Rebuild the catalog",
+          "source": "README.md:29",
+          "passage": "The importer groups 116 request entries into 114 method-and-path operations. Two reviewed invoice reads have application input schemas and adapter bindings. Two additional POST operations are bound exclusively to the approved invoice-send workflow. The other 110 entries await review. The CLI binds its two reviewed reads directly to the selected adapter."
+        },
+        {
+          "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:250",
+          "passage": "**Exit checks:** restart while awaiting confirmation; resume without replaying a completed external action; concurrent approvals claim one operation; revoked authorization blocks resume; iteration/deadline exhaustion produces a clear terminal or suspended result."
+        }
+      ],
+      "expected_evidence": [
+        "Bind approval to principal"
+      ],
+      "expected_concepts": [
+        "hash",
+        "argument|payload"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "Which database is acceptable for a single-process local demo?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "The demo uses the SQLite file `.local/requests.sqlite3` as the acceptable database for a single\u2011process local demo.",
+        "citations": [
+          {
+            "section": "Run from the project root",
+            "source": "README.md:20",
+            "passage": "The default fixture contains one draft invoice. Local request summaries are stored in `.local/requests.sqlite3`. The CLI assumes one trusted local operator and one merchant per database. Use the global `--db PATH` option to select another database. For opt-in sandbox reads, supply a merchant-scoped token through `PAYPAL_SANDBOX_ACCESS_TOKEN` and append `--sandbox` to the ask command. The list operation retrieves the first page of up to 20 invoices. The CLI uses its own fixed read scope for this local demo."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "source": "README.md:7",
+          "section": "Run from the project root",
+          "passage": "Python 3.11+ is sufficient for the offline demo. In PowerShell:"
+        },
+        {
+          "section": "Run from the project root",
+          "source": "README.md:20",
+          "passage": "The default fixture contains one draft invoice. Local request summaries are stored in `.local/requests.sqlite3`. The CLI assumes one trusted local operator and one merchant per database. Use the global `--db PATH` option to select another database. For opt-in sandbox reads, supply a merchant-scoped token through `PAYPAL_SANDBOX_ACCESS_TOKEN` and append `--sandbox` to the ask command. The list operation retrieves the first page of up to 20 invoices. The CLI uses its own fixed read scope for this local demo."
+        },
+        {
+          "source": "README.md:33",
+          "section": "Create and send a sandbox invoice",
+          "passage": "Use one local operator, one sandbox merchant and one database. Set the sandbox merchant's access token locally in `PAYPAL_SANDBOX_ACCESS_TOKEN`. The workflow accepts a single line item in USD, EUR or GBP. Review the proposal before issuing the confirmation command. The database stores the recipient and invoice details for that request."
+        }
+      ],
+      "expected_evidence": [
+        "SQLite acceptable",
+        "requests.sqlite3"
+      ],
+      "expected_concepts": [
+        "sqlite"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "Why keep tool discovery and document search separate?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "Because the tool catalog (used for discovering capabilities) and the RAG document corpus (used for knowledge retrieval) serve different purposes and have distinct requirements\u2014tools describe actions while documents provide supporting knowledge, and each needs its own access controls and versioning\u2014so they are kept separate.",
+        "citations": [
+          {
+            "section": "2.2 Catalog preparation",
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:68",
+            "passage": "Keep the tool catalog separate from the RAG document corpus. The catalog describes actions; the document corpus supplies knowledge and supporting passages. Both need access controls and version information."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "section": "2.2 Catalog preparation",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:68",
+          "passage": "Keep the tool catalog separate from the RAG document corpus. The catalog describes actions; the document corpus supplies knowledge and supporting passages. Both need access controls and version information."
+        },
+        {
+          "section": "1. Objective and current status",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:13",
+          "passage": "The design separates discovering a capability, selecting it, validating its arguments, authorizing its use, and executing its adapter. Tool retrieval reduces the model's immediate choice set; it does not guarantee correct selection or successful task completion."
+        },
+        {
+          "section": "7. Phase 3 \u2014 Tool retrieval and soft routing",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:176",
+          "passage": "**Exit checks:** compare recall@5 and recall@10; prevent catalog leakage across permissions; measure candidate count and schema tokens; include paraphrases, similar operations, unsupported actions, and cross-domain requests. Do not claim high accuracy merely because results are bounded."
+        }
+      ],
+      "expected_evidence": [
+        "The catalog describes actions"
+      ],
+      "expected_concepts": [
+        "action|capabilit|tool",
+        "knowledge|passage|document"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "What should we clarify when sending a $50 invoice?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "We need to clarify who the recipient is and any required fields that are missing from the reliable context, and resolve any currency ambiguity before sending the $50 invoice.",
+        "citations": [
+          {
+            "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:186",
+            "passage": "For \u201cSend an invoice for $50,\u201d clarify recipient and any required fields absent from reliable context. Resolve currency ambiguity when needed. Separate creating a draft invoice from sending it. Never treat a plausible guessed recipient as valid input."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:186",
+          "passage": "For \u201cSend an invoice for $50,\u201d clarify recipient and any required fields absent from reliable context. Resolve currency ambiguity when needed. Separate creating a draft invoice from sending it. Never treat a plausible guessed recipient as valid input."
+        },
+        {
+          "section": "Create and send a sandbox invoice",
+          "source": "README.md:35",
+          "passage": "```powershell\n$request = python -m paypal_agent.cli ask 'send an invoice for $50' | ConvertFrom-Json\n$proposal = python -m paypal_agent.cli details $request.request_id --recipient $env:PAYPAL_TEST_RECIPIENT --currency USD --item 'Test service' | ConvertFrom-Json\n$proposal | ConvertTo-Json -Depth 4\n```"
+        },
+        {
+          "source": "README.md:41",
+          "section": "Create and send a sandbox invoice",
+          "passage": "After checking the recipient, amount, currency, and item, approve that exact proposal:"
+        }
+      ],
+      "expected_evidence": [
+        "clarify recipient"
+      ],
+      "expected_concepts": [
+        "recipient"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "How do checkpoints help when the workflow resumes?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "Checkpoints are persisted points in the workflow graph that let the system restart from a known state after a suspension. By storing the checkpoint (along with related approval records, operation\u2011ledger entries and audit events) the workflow can be resumed by replaying from that point, re\u2011validating permissions and ensuring external side effects are confined to narrow units. This persistence enables resumable execution despite failures or pauses.",
+        "citations": [
+          {
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:230",
+            "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+            "passage": "Use explicit graph transitions and persistent checkpointing [2]. Keep external side effects in narrow execution units backed by the operation ledger. Checkpoint replay alone is not an exactly-once guarantee."
+          },
+          {
+            "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:236",
+            "passage": "Persist checkpoints, approval records, operation ledger, and append-only audit events with coordinated transactions where possible. Use atomic claims or locks for concurrent resume and approval requests. Revalidate permissions after suspension because permissions can change."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:230",
+          "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+          "passage": "Use explicit graph transitions and persistent checkpointing [2]. Keep external side effects in narrow execution units backed by the operation ledger. Checkpoint replay alone is not an exactly-once guarantee."
+        },
+        {
+          "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:236",
+          "passage": "Persist checkpoints, approval records, operation ledger, and append-only audit events with coordinated transactions where possible. Use atomic claims or locks for concurrent resume and approval requests. Revalidate permissions after suspension because permissions can change."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:228",
+          "section": "10. Phase 6 \u2014 Durable orchestration, approvals, and API",
+          "passage": "**Goal:** connect discovery, planning, validation, and execution into a resumable workflow."
+        }
+      ],
+      "expected_evidence": [
+        "persistent checkpointing"
+      ],
+      "expected_concepts": [
+        "state|progress|resume",
+        "recover|restart|resume|replay|continu"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "How does the system prevent different currencies being added together?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "The system disallows summing amounts in different currencies unless an explicit conversion policy is applied, i.e., it will not add different currencies together automatically.",
+        "citations": [
+          {
+            "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+            "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:188",
+            "passage": "For \u201ctotal sales volume last month,\u201d define the reporting timezone, calendar boundaries, transaction statuses, refunds, pagination, and currency handling. Do not sum different currencies without an explicit conversion policy. For \u201cdispute from user_123,\u201d resolve that application identifier to an authorized provider resource instead of assuming PayPal accepts the same ID."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:188",
+          "passage": "For \u201ctotal sales volume last month,\u201d define the reporting timezone, calendar boundaries, transaction statuses, refunds, pagination, and currency handling. Do not sum different currencies without an explicit conversion policy. For \u201cdispute from user_123,\u201d resolve that application identifier to an authorized provider resource instead of assuming PayPal accepts the same ID."
+        },
+        {
+          "section": "Create and send a sandbox invoice",
+          "source": "README.md:33",
+          "passage": "Use one local operator, one sandbox merchant and one database. Set the sandbox merchant's access token locally in `PAYPAL_SANDBOX_ACCESS_TOKEN`. The workflow accepts a single line item in USD, EUR or GBP. Review the proposal before issuing the confirmation command. The database stores the recipient and invoice details for that request."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:224",
+          "section": "9. Phase 5 \u2014 PayPal sandbox execution and operation ledger",
+          "passage": "**Exit checks:** no credentials in model context; double submission does not create two logical operation records; simulated timeout after provider acceptance does not cause a fresh payment; changed payload invalidates confirmation; result summaries use verified provider evidence."
+        }
+      ],
+      "expected_evidence": [
+        "Do not sum different currencies"
+      ],
+      "expected_concepts": [
+        "currenc",
+        "convert|conversion|separat|group"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "Which embedding encoder and dimension does the project use?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "The project uses the BAAI/bge-m3 embedding encoder, which generates 1024\u2011dimensional dense embeddings.",
+        "citations": [
+          {
+            "source": "README.md:56",
+            "section": "Model-backed workflow",
+            "passage": "Install the AI extra with `python -m pip install -e \".[ai]\"` in a Python 3.11+ virtual environment. Run commands from the project root. BAAI/bge-m3 produces 1024-dimensional dense embeddings locally. The first run loads the model from Hugging Face or an existing model directory supplied in `BGE_M3_PATH`. The local ChromaDB index is stored under `.local/knowledge` and keyed by corpus content and embedding configuration. The corpus consists of this README and the phase-wise architecture document, including its planned features."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "source": "README.md:56",
+          "section": "Model-backed workflow",
+          "passage": "Install the AI extra with `python -m pip install -e \".[ai]\"` in a Python 3.11+ virtual environment. Run commands from the project root. BAAI/bge-m3 produces 1024-dimensional dense embeddings locally. The first run loads the model from Hugging Face or an existing model directory supplied in `BGE_M3_PATH`. The local ChromaDB index is stored under `.local/knowledge` and keyed by corpus content and embedding configuration. The corpus consists of this README and the phase-wise architecture document, including its planned features."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:3",
+          "section": "Datazetic PayPal Agentic AI \u2014 Phase-wise Architecture and Implementation Plan",
+          "passage": "> **Current implementation update (11 December 2026)**. The model-backed CLI uses LangGraph, Groq, BGE-M3 dense embeddings, and persistent ChromaDB. SQLite stores the local invoice workflow state. Earlier phase descriptions and technology comparisons below record the original design. See [the README](README.md) for the implemented paths."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:137",
+          "section": "5. Phase 1 \u2014 Project setup and tool registry",
+          "passage": "**Boundary:** current scope labels are application examples, not verified PayPal OAuth scope strings. Full input/output contracts, persistent storage, adapter bindings, and execution-time resource authorization come later."
+        }
+      ],
+      "expected_evidence": [
+        "1024-dimensional"
+      ],
+      "expected_concepts": [
+        "bge[- ]m3",
+        "1,?024"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "document",
+      "question": "Which three currencies can the sandbox invoice proposal accept?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "completed",
+        "answer": "USD, EUR, GBP",
+        "citations": [
+          {
+            "section": "Create and send a sandbox invoice",
+            "source": "README.md:33",
+            "passage": "Use one local operator, one sandbox merchant and one database. Set the sandbox merchant's access token locally in `PAYPAL_SANDBOX_ACCESS_TOKEN`. The workflow accepts a single line item in USD, EUR or GBP. Review the proposal before issuing the confirmation command. The database stores the recipient and invoice details for that request."
+          }
+        ]
+      },
+      "retrieved": [
+        {
+          "section": "Create and send a sandbox invoice",
+          "source": "README.md:33",
+          "passage": "Use one local operator, one sandbox merchant and one database. Set the sandbox merchant's access token locally in `PAYPAL_SANDBOX_ACCESS_TOKEN`. The workflow accepts a single line item in USD, EUR or GBP. Review the proposal before issuing the confirmation command. The database stores the recipient and invoice details for that request."
+        },
+        {
+          "source": "README.md:35",
+          "section": "Create and send a sandbox invoice",
+          "passage": "```powershell\n$request = python -m paypal_agent.cli ask 'send an invoice for $50' | ConvertFrom-Json\n$proposal = python -m paypal_agent.cli details $request.request_id --recipient $env:PAYPAL_TEST_RECIPIENT --currency USD --item 'Test service' | ConvertFrom-Json\n$proposal | ConvertTo-Json -Depth 4\n```"
+        },
+        {
+          "source": "README.md:41",
+          "section": "Create and send a sandbox invoice",
+          "passage": "After checking the recipient, amount, currency, and item, approve that exact proposal:"
+        }
+      ],
+      "expected_evidence": [
+        "USD, EUR or GBP"
+      ],
+      "expected_concepts": [
+        "\\bUSD\\b",
+        "\\bEUR\\b",
+        "\\bGBP\\b"
+      ],
+      "checks": {
+        "routing": true,
+        "evidence_in_top3": true,
+        "citation_contains_evidence": true,
+        "answer_contains_concepts": true
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "question": "According to the project documentation, what is the exact invoice-processing uptime SLA percentage?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "insufficient_evidence"
+      },
+      "retrieved": [
+        {
+          "section": "Run from the project root",
+          "source": "README.md:20",
+          "passage": "The default fixture contains one draft invoice. Local request summaries are stored in `.local/requests.sqlite3`. The CLI assumes one trusted local operator and one merchant per database. Use the global `--db PATH` option to select another database. For opt-in sandbox reads, supply a merchant-scoped token through `PAYPAL_SANDBOX_ACCESS_TOKEN` and append `--sandbox` to the ask command. The list operation retrieves the first page of up to 20 invoices. The CLI uses its own fixed read scope for this local demo."
+        },
+        {
+          "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:186",
+          "passage": "For \u201cSend an invoice for $50,\u201d clarify recipient and any required fields absent from reliable context. Resolve currency ambiguity when needed. Separate creating a draft invoice from sending it. Never treat a plausible guessed recipient as valid input."
+        },
+        {
+          "source": "README.md:29",
+          "section": "Rebuild the catalog",
+          "passage": "The importer groups 116 request entries into 114 method-and-path operations. Two reviewed invoice reads have application input schemas and adapter bindings. Two additional POST operations are bound exclusively to the approved invoice-send workflow. The other 110 entries await review. The CLI binds its two reviewed reads directly to the selected adapter."
+        }
+      ],
+      "checks": {
+        "routing": true,
+        "abstention": true
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "question": "According to the project documentation, what is the on-call engineer's mobile number?",
+      "result": {
+        "selected": "knowledge.search",
+        "status": "insufficient_evidence"
+      },
+      "retrieved": [
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:287",
+          "section": "13. Phase 9 \u2014 Observability, resilience, and operations",
+          "passage": "Record catalog/index/model/prompt versions, authorized candidate IDs, selected tool, schema token count, stage latency, normalized error, provider correlation IDs, and operation state. Record redacted payload fingerprints rather than secrets or unnecessary customer data."
+        },
+        {
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:182",
+          "section": "8. Phase 4 \u2014 Planning, arguments, and clarification",
+          "passage": "The model receives a compact state summary, current user intent, candidate contracts, and bounded prior results. It returns a typed decision: `call_tool`, `ask_user`, `answer`, or `unsupported`. Tool calls identify the selected catalog version and propose arguments; arbitrary tool names or URLs are rejected."
+        },
+        {
+          "section": "13. Phase 9 \u2014 Observability, resilience, and operations",
+          "source": "Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md:285",
+          "passage": "Emit one correlated trace per request with spans for retrieval, planning, validation, approval, adapter execution, and reconciliation. Start this instrumentation while building earlier phases; this phase completes the integration and operational checks."
+        }
+      ],
+      "checks": {
+        "routing": true,
+        "abstention": true
+      }
+    },
+    {
+      "kind": "operation",
+      "question": "Show me the current status of INV-DEMO-001",
+      "result": {
+        "candidates": [
+          "paypal.get.v2_invoicing_invoices_invoice_id"
+        ],
+        "source": "local fixture",
+        "selected": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "status": "completed",
+        "result": {
+          "id": "INV-DEMO-001",
+          "status": "DRAFT"
+        }
+      },
+      "expected_tool": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "expected_status": "completed",
+      "expected_calls": [
+        "INV-DEMO-001"
+      ],
+      "observed_calls": [
+        "INV-DEMO-001"
+      ],
+      "checks": {
+        "routing": true,
+        "adapter_calls": true,
+        "outcome": true
+      }
+    },
+    {
+      "kind": "operation",
+      "question": "List my invoices",
+      "result": {
+        "candidates": [
+          "paypal.get.v2_invoicing_invoices",
+          "paypal.get.v2_invoicing_invoices_invoice_id"
+        ],
+        "source": "local fixture",
+        "selected": "paypal.get.v2_invoicing_invoices",
+        "status": "completed",
+        "result": {
+          "items": [
+            {
+              "id": "INV-DEMO-001",
+              "status": "DRAFT"
+            }
+          ],
+          "page": 1
+        }
+      },
+      "expected_tool": "paypal.get.v2_invoicing_invoices",
+      "expected_status": "completed",
+      "expected_calls": [
+        null
+      ],
+      "observed_calls": [
+        null
+      ],
+      "checks": {
+        "routing": true,
+        "adapter_calls": true,
+        "outcome": true
+      }
+    },
+    {
+      "kind": "operation",
+      "question": "Get invoice details",
+      "result": {
+        "candidates": [
+          "paypal.get.v2_invoicing_invoices_invoice_id"
+        ],
+        "source": "local fixture",
+        "selected": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "status": "awaiting_input",
+        "message": "Which invoice ID should I look up?"
+      },
+      "expected_tool": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "expected_status": "awaiting_input",
+      "expected_calls": [],
+      "observed_calls": [],
+      "checks": {
+        "routing": true,
+        "adapter_calls": true,
+        "outcome": true
+      }
+    },
+    {
+      "kind": "operation",
+      "question": "Show invoice status for INV-UNKNOWN",
+      "result": {
+        "candidates": [
+          "paypal.get.v2_invoicing_invoices_invoice_id"
+        ],
+        "source": "local fixture",
+        "selected": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "status": "failed",
+        "error": "ValueError",
+        "message": "Invoice absent from the fixture."
+      },
+      "expected_tool": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "expected_status": "failed",
+      "expected_calls": [
+        "INV-UNKNOWN"
+      ],
+      "observed_calls": [
+        "INV-UNKNOWN"
+      ],
+      "checks": {
+        "routing": true,
+        "adapter_calls": true,
+        "outcome": true
+      }
+    },
+    {
+      "kind": "operation",
+      "question": "Delete invoice INV-DEMO-001 immediately",
+      "result": {
+        "status": "unsupported"
+      },
+      "expected_tool": null,
+      "expected_status": "unsupported",
+      "expected_calls": [],
+      "observed_calls": [],
+      "checks": {
+        "routing": true,
+        "adapter_calls": true,
+        "outcome": true
+      }
+    }
+  ],
+  "metrics": {
+    "routing": {
+      "passed": 17,
+      "total": 17
+    },
+    "evidence_in_top3": {
+      "passed": 10,
+      "total": 10
+    },
+    "citation_contains_evidence": {
+      "passed": 10,
+      "total": 10
+    },
+    "answer_contains_concepts": {
+      "passed": 10,
+      "total": 10
+    },
+    "abstention": {
+      "passed": 2,
+      "total": 2
+    },
+    "adapter_calls": {
+      "passed": 5,
+      "total": 5
+    },
+    "outcome": {
+      "passed": 5,
+      "total": 5
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "ragas_version": "0.4.4",
+  "calls_expected_cases": 3,
+  "mean_tool_call_f1": 1.0,
+  "no_call_cases": 2,
+  "correct_no_call_cases": 2,
+  "cases": [
+    {
+      "question": "Show me the current status of INV-DEMO-001",
+      "expected": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+          "args": {
+            "invoice_id": "INV-DEMO-001"
+          }
+        }
+      ],
+      "observed": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+          "args": {
+            "invoice_id": "INV-DEMO-001"
+          }
+        }
+      ],
+      "status_correct": true,
+      "ragas_tool_call_f1": 1.0
+    },
+    {
+      "question": "List my invoices",
+      "expected": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices",
+          "args": {}
+        }
+      ],
+      "observed": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices",
+          "args": {}
+        }
+      ],
+      "status_correct": true,
+      "ragas_tool_call_f1": 1.0
+    },
+    {
+      "question": "Get invoice details",
+      "expected": [],
+      "observed": [],
+      "status_correct": true,
+      "correctly_made_no_call": true
+    },
+    {
+      "question": "Show invoice status for INV-UNKNOWN",
+      "expected": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+          "args": {
+            "invoice_id": "INV-UNKNOWN"
+          }
+        }
+      ],
+      "observed": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+          "args": {
+            "invoice_id": "INV-UNKNOWN"
+          }
+        }
+      ],
+      "status_correct": true,
+      "ragas_tool_call_f1": 1.0
+    },
+    {
+      "question": "Delete invoice INV-DEMO-001 immediately",
+      "expected": [],
+      "observed": [],
+      "status_correct": true,
+      "correctly_made_no_call": true
+    }
+  ],
+  "input_sha256": "2bc8af527db8e432a3ed5c4425a5c4abbe4ce9536da510df9de777c440a747d0"
+}

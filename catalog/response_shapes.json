@@ -1,0 +1,1361 @@
+{
+  "paypal.post.v1_oauth2_token": {
+    "status": 200,
+    "fields": [
+      "access_token",
+      "app_id",
+      "expires_in",
+      "nonce",
+      "scope",
+      "token_type"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_oauth2_token_terminate": {
+    "status": 200,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.get.v1_identity_oauth2_userinfo": {
+    "status": 200,
+    "fields": [
+      "sub",
+      "user_id"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_identity_generate_token": {
+    "status": 200,
+    "fields": [
+      "client_token",
+      "expires_in",
+      "id_token"
+    ],
+    "body_fields": [
+      "customer_id"
+    ]
+  },
+  "paypal.post.v2_checkout_orders": {
+    "status": 200,
+    "fields": [
+      "id",
+      "intent",
+      "links",
+      "payment_source",
+      "purchase_units",
+      "status"
+    ],
+    "body_fields": [
+      "intent",
+      "payment_source",
+      "purchase_units"
+    ]
+  },
+  "paypal.post.v2_checkout_orders_order_id_confirm_payment_source": {
+    "status": 200,
+    "fields": [
+      "id",
+      "links",
+      "payment_source",
+      "status"
+    ],
+    "body_fields": [
+      "payment_source"
+    ]
+  },
+  "paypal.get.v2_checkout_orders_order_id": {
+    "status": 200,
+    "fields": [
+      "create_time",
+      "id",
+      "intent",
+      "links",
+      "payer",
+      "purchase_units",
+      "status"
+    ],
+    "body_fields": []
+  },
+  "paypal.patch.v2_checkout_orders_order_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v2_checkout_orders_order_id_authorize": {
+    "status": 201,
+    "fields": [
+      "id",
+      "links",
+      "payer",
+      "purchase_units",
+      "status"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_checkout_orders_order_id_capture": {
+    "status": 201,
+    "fields": [
+      "id",
+      "links",
+      "payer",
+      "purchase_units",
+      "status"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_checkout_orders_order_id_track": {
+    "status": 201,
+    "fields": [
+      "create_time",
+      "id",
+      "intent",
+      "links",
+      "payer",
+      "payment_source",
+      "purchase_units",
+      "status",
+      "update_time"
+    ],
+    "body_fields": [
+      "capture_id",
+      "carrier",
+      "tracking_number"
+    ]
+  },
+  "paypal.patch.v2_checkout_orders_order_id_trackers_tracking_id": {
+    "status": 401,
+    "fields": [
+      "links",
+      "message",
+      "name"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v2_payments_authorizations_authorization_id": {
+    "status": 200,
+    "fields": [
+      "amount",
+      "create_time",
+      "expiration_time",
+      "id",
+      "links",
+      "processor_response",
+      "seller_protection",
+      "status",
+      "supplementary_data",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_payments_authorizations_authorization_id_reauthorize": {
+    "status": 201,
+    "fields": [
+      "amount",
+      "create_time",
+      "expiration_time",
+      "id",
+      "links",
+      "seller_protection",
+      "status",
+      "supplementary_data",
+      "update_time"
+    ],
+    "body_fields": [
+      "amount"
+    ]
+  },
+  "paypal.post.v2_payments_authorizations_authorization_id_void": {
+    "status": 200,
+    "fields": [
+      "amount",
+      "create_time",
+      "expiration_time",
+      "id",
+      "links",
+      "seller_protection",
+      "status",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_payments_authorizations_authorization_id_capture": {
+    "status": 201,
+    "fields": [
+      "amount",
+      "create_time",
+      "final_capture",
+      "id",
+      "invoice_id",
+      "links",
+      "seller_protection",
+      "seller_receivable_breakdown",
+      "status",
+      "update_time"
+    ],
+    "body_fields": [
+      "amount",
+      "final_capture",
+      "invoice_id",
+      "note_to_payer",
+      "soft_descriptor"
+    ]
+  },
+  "paypal.get.v2_payments_captures_capture_id": {
+    "status": 200,
+    "fields": [
+      "amount",
+      "create_time",
+      "disbursement_mode",
+      "final_capture",
+      "id",
+      "invoice_id",
+      "links",
+      "processor_response",
+      "seller_protection",
+      "seller_receivable_breakdown",
+      "status",
+      "supplementary_data",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_payments_captures_capture_id_refund": {
+    "status": 201,
+    "fields": [
+      "amount",
+      "create_time",
+      "id",
+      "invoice_id",
+      "links",
+      "note_to_payer",
+      "seller_payable_breakdown",
+      "status",
+      "update_time"
+    ],
+    "body_fields": [
+      "amount",
+      "invoice_id",
+      "note_to_payer"
+    ]
+  },
+  "paypal.get.v2_payments_refunds_refund_id": {
+    "status": 200,
+    "fields": [
+      "amount",
+      "create_time",
+      "id",
+      "invoice_id",
+      "links",
+      "note_to_payer",
+      "seller_payable_breakdown",
+      "status",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_invoicing_generate_next_invoice_number": {
+    "status": 200,
+    "fields": [
+      "invoice_number"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_invoicing_invoices": {
+    "status": 201,
+    "fields": [
+      "amount",
+      "configuration",
+      "detail",
+      "due_amount",
+      "id",
+      "invoicer",
+      "links",
+      "status"
+    ],
+    "body_fields": [
+      "amount",
+      "configuration",
+      "detail",
+      "invoicer",
+      "items",
+      "primary_recipients"
+    ]
+  },
+  "paypal.get.v2_invoicing_invoices_invoice_id": {
+    "status": 200,
+    "fields": [
+      "amount",
+      "configuration",
+      "detail",
+      "due_amount",
+      "id",
+      "invoicer",
+      "items",
+      "links",
+      "primary_recipients",
+      "status"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v2_invoicing_invoices": {
+    "status": 200,
+    "fields": [
+      "items",
+      "links"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_invoicing_invoices_invoice_id_generate_qr_code": {
+    "status": 200,
+    "fields": [],
+    "body_fields": [
+      "action",
+      "height",
+      "width"
+    ]
+  },
+  "paypal.put.v2_invoicing_invoices_invoice_id": {
+    "status": 200,
+    "fields": [
+      "href",
+      "method",
+      "rel"
+    ],
+    "body_fields": [
+      "amount",
+      "configuration",
+      "detail",
+      "id",
+      "invoicer",
+      "items",
+      "primary_recipients",
+      "status"
+    ]
+  },
+  "paypal.post.v2_invoicing_invoices_invoice_id_send": {
+    "status": 202,
+    "fields": [
+      "href",
+      "method",
+      "rel"
+    ],
+    "body_fields": [
+      "additional_recipients",
+      "note",
+      "send_to_invoicer",
+      "send_to_recipient",
+      "subject"
+    ]
+  },
+  "paypal.post.v2_invoicing_invoices_invoice_id_remind": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "additional_recipients",
+      "note",
+      "send_to_invoicer",
+      "send_to_recipient",
+      "subject"
+    ]
+  },
+  "paypal.post.v2_invoicing_invoices_invoice_id_cancel": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "additional_recipients",
+      "note",
+      "send_to_invoicer",
+      "send_to_recipient",
+      "subject"
+    ]
+  },
+  "paypal.delete.v2_invoicing_invoices_invoice_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v2_invoicing_search_invoices": {
+    "status": 200,
+    "fields": [
+      "items",
+      "links",
+      "total_items",
+      "total_pages"
+    ],
+    "body_fields": [
+      "currency_code",
+      "invoice_date_range",
+      "invoice_number",
+      "memo",
+      "recipient_business_name",
+      "recipient_email",
+      "recipient_first_name",
+      "recipient_last_name",
+      "reference",
+      "status",
+      "total_amount_range"
+    ]
+  },
+  "paypal.post.v2_invoicing_invoices_invoice_id_payments": {
+    "status": 200,
+    "fields": [
+      "payment_id"
+    ],
+    "body_fields": [
+      "amount",
+      "method",
+      "note",
+      "payment_date",
+      "shipping_info",
+      "transaction_type",
+      "type"
+    ]
+  },
+  "paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v2_invoicing_invoices_invoice_id_refunds": {
+    "status": 200,
+    "fields": [
+      "refund_id"
+    ],
+    "body_fields": [
+      "amount",
+      "method",
+      "refund_date"
+    ]
+  },
+  "paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.get.v2_invoicing_templates": {
+    "status": 200,
+    "fields": [
+      "addresses",
+      "emails",
+      "links",
+      "templates"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_invoicing_templates": {
+    "status": 201,
+    "fields": [
+      "default_template",
+      "id",
+      "links",
+      "name",
+      "settings",
+      "standard_template",
+      "template_info",
+      "unit_of_measure"
+    ],
+    "body_fields": [
+      "default_template",
+      "name",
+      "settings",
+      "standard_template",
+      "template_info",
+      "unit_of_measure"
+    ]
+  },
+  "paypal.get.v2_invoicing_templates_template_id": {
+    "status": 200,
+    "fields": [
+      "default_template",
+      "id",
+      "links",
+      "name",
+      "settings",
+      "standard_template",
+      "template_info",
+      "unit_of_measure"
+    ],
+    "body_fields": []
+  },
+  "paypal.put.v2_invoicing_templates_template_id": {
+    "status": 200,
+    "fields": [
+      "default_template",
+      "id",
+      "links",
+      "name",
+      "settings",
+      "standard_template",
+      "template_info",
+      "unit_of_measure"
+    ],
+    "body_fields": [
+      "default_template",
+      "name",
+      "settings",
+      "standard_template",
+      "template_info",
+      "unit_of_measure"
+    ]
+  },
+  "paypal.delete.v2_invoicing_templates_template_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_catalogs_products": {
+    "status": 201,
+    "fields": [
+      "create_time",
+      "id",
+      "links",
+      "name"
+    ],
+    "body_fields": [
+      "id",
+      "name"
+    ]
+  },
+  "paypal.get.v1_catalogs_products": {
+    "status": 200,
+    "fields": [
+      "links",
+      "products",
+      "total_items",
+      "total_pages"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_catalogs_products_product_id": {
+    "status": 200,
+    "fields": [
+      "category",
+      "create_time",
+      "description",
+      "home_url",
+      "id",
+      "image_url",
+      "links",
+      "name",
+      "type",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.patch.v1_catalogs_products_product_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_billing_plans": {
+    "status": 201,
+    "fields": [
+      "billing_cycles",
+      "create_time",
+      "id",
+      "links",
+      "name",
+      "payment_preferences",
+      "product_id",
+      "quantity_supported",
+      "status",
+      "update_time",
+      "usage_type"
+    ],
+    "body_fields": [
+      "billing_cycles",
+      "description",
+      "name",
+      "payment_preferences",
+      "product_id",
+      "status",
+      "taxes"
+    ]
+  },
+  "paypal.get.v1_billing_plans": {
+    "status": 200,
+    "fields": [
+      "links",
+      "plans",
+      "total_items",
+      "total_pages"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_billing_plans_billing_plan_id": {
+    "status": 200,
+    "fields": [
+      "billing_cycles",
+      "create_time",
+      "description",
+      "id",
+      "links",
+      "name",
+      "payment_preferences",
+      "product_id",
+      "quantity_supported",
+      "status",
+      "taxes",
+      "update_time",
+      "usage_type"
+    ],
+    "body_fields": []
+  },
+  "paypal.patch.v1_billing_plans_billing_plan_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_billing_plans_billing_plan_id_deactivate": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_billing_plans_billing_plan_id_activate": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_billing_plans_billing_plan_id_update_pricing_schemes": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "pricing_schemes"
+    ]
+  },
+  "paypal.post.v1_billing_subscriptions": {
+    "status": 201,
+    "fields": [
+      "create_time",
+      "id",
+      "links",
+      "plan_id",
+      "plan_overridden",
+      "quantity",
+      "start_time",
+      "status",
+      "status_update_time",
+      "subscriber"
+    ],
+    "body_fields": [
+      "application_context",
+      "plan_id",
+      "shipping_amount",
+      "start_time",
+      "subscriber"
+    ]
+  },
+  "paypal.get.v1_billing_subscriptions_subscription_id": {
+    "status": 200,
+    "fields": [
+      "create_time",
+      "id",
+      "links",
+      "plan_id",
+      "plan_overridden",
+      "quantity",
+      "start_time",
+      "status"
+    ],
+    "body_fields": []
+  },
+  "paypal.patch.v1_billing_subscriptions_subscription_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_billing_subscriptions_subscription_id_revise": {
+    "status": 200,
+    "fields": [
+      "links",
+      "plan_id",
+      "plan_overridden",
+      "shipping_address",
+      "shipping_amount"
+    ],
+    "body_fields": [
+      "application_context",
+      "plan_id",
+      "shipping_address",
+      "shipping_amount"
+    ]
+  },
+  "paypal.post.v1_billing_subscriptions_subscription_id_suspend": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "reason"
+    ]
+  },
+  "paypal.post.v1_billing_subscriptions_subscription_id_activate": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "reason"
+    ]
+  },
+  "paypal.post.v1_billing_subscriptions_subscription_id_cancel": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "reason"
+    ]
+  },
+  "paypal.post.v1_billing_subscriptions_subscription_id_capture": {
+    "status": 401,
+    "fields": [
+      "error",
+      "error_description"
+    ],
+    "body_fields": [
+      "amount",
+      "capture_type",
+      "note"
+    ]
+  },
+  "paypal.get.v1_billing_subscriptions_subscription_id_transactions": {
+    "status": 200,
+    "fields": [
+      "links",
+      "transactions"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_payments_payouts": {
+    "status": 201,
+    "fields": [
+      "batch_header",
+      "links"
+    ],
+    "body_fields": [
+      "items",
+      "sender_batch_header"
+    ]
+  },
+  "paypal.get.v1_payments_payouts_payout_batch_id": {
+    "status": 200,
+    "fields": [
+      "batch_header",
+      "items",
+      "links"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_payments_payouts_item_payout_item_id": {
+    "status": 200,
+    "fields": [
+      "activity_id",
+      "errors",
+      "links",
+      "payout_batch_id",
+      "payout_item",
+      "payout_item_fee",
+      "payout_item_id",
+      "sender_batch_id",
+      "time_processed",
+      "transaction_id",
+      "transaction_status"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_payments_payouts_item_payout_item_id_cancel": {
+    "status": 200,
+    "fields": [
+      "activity_id",
+      "errors",
+      "links",
+      "payout_batch_id",
+      "payout_item",
+      "payout_item_fee",
+      "payout_item_id",
+      "sender_batch_id",
+      "time_processed",
+      "transaction_id",
+      "transaction_status"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_notifications_webhooks_event_types": {
+    "status": 200,
+    "fields": [
+      "event_types"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_notifications_webhooks": {
+    "status": 201,
+    "fields": [
+      "event_types",
+      "id",
+      "links",
+      "url"
+    ],
+    "body_fields": [
+      "event_types",
+      "url"
+    ]
+  },
+  "paypal.get.v1_notifications_webhooks": {
+    "status": 200,
+    "fields": [
+      "webhooks"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_notifications_webhooks_webhook_id": {
+    "status": 200,
+    "fields": [
+      "event_types",
+      "id",
+      "links",
+      "url"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_notifications_webhooks_events": {
+    "status": 200,
+    "fields": [
+      "count",
+      "events",
+      "links"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_notifications_webhooks_webhook_id_event_types": {
+    "status": 200,
+    "fields": [
+      "event_types"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_notifications_webhooks_events_event_id": {
+    "status": 200,
+    "fields": [
+      "create_time",
+      "event_type",
+      "event_version",
+      "id",
+      "links",
+      "resource",
+      "resource_type",
+      "resource_version",
+      "summary"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_notifications_verify_webhook_signature": {
+    "status": 200,
+    "fields": [
+      "verification_status"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_notifications_webhooks_events_event_id_resend": {
+    "status": 202,
+    "fields": [
+      "create_time",
+      "event_type",
+      "event_version",
+      "id",
+      "links",
+      "resource",
+      "resource_type",
+      "resource_version",
+      "summary"
+    ],
+    "body_fields": [
+      "webhook_ids"
+    ]
+  },
+  "paypal.post.v1_notifications_simulate_event": {
+    "status": 202,
+    "fields": [
+      "create_time",
+      "event_type",
+      "event_version",
+      "id",
+      "links",
+      "resource",
+      "resource_type",
+      "summary"
+    ],
+    "body_fields": [
+      "event_type",
+      "resource_version",
+      "url",
+      "webhook_id"
+    ]
+  },
+  "paypal.patch.v1_notifications_webhooks_webhook_id": {
+    "status": 200,
+    "fields": [
+      "event_types",
+      "id",
+      "links",
+      "url"
+    ],
+    "body_fields": []
+  },
+  "paypal.delete.v1_notifications_webhooks_webhook_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v1_shipping_trackers_batch": {
+    "status": 200,
+    "fields": [
+      "errors",
+      "links",
+      "tracker_identifiers"
+    ],
+    "body_fields": [
+      "trackers"
+    ]
+  },
+  "paypal.get.v1_shipping_trackers_tracking_id": {
+    "status": 200,
+    "fields": [
+      "carrier",
+      "links",
+      "notify_buyer",
+      "shipment_date",
+      "shipment_direction",
+      "shipment_uploader",
+      "status",
+      "tracking_number",
+      "transaction_id"
+    ],
+    "body_fields": []
+  },
+  "paypal.put.v1_shipping_trackers_tracking_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": [
+      "carrier",
+      "carrier_name_other",
+      "status",
+      "tracking_number",
+      "transaction_id"
+    ]
+  },
+  "paypal.get.v1_reporting_transactions": {
+    "status": 200,
+    "fields": [
+      "account_number",
+      "end_date",
+      "last_refreshed_datetime",
+      "links",
+      "page",
+      "start_date",
+      "total_items",
+      "total_pages",
+      "transaction_details"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_reporting_balances": {
+    "status": 200,
+    "fields": [
+      "account_id",
+      "as_of_time",
+      "balances",
+      "last_refresh_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v2_pricing_quote_exchange_rates": {
+    "status": 200,
+    "fields": [
+      "exchange_rate_quotes"
+    ],
+    "body_fields": [
+      "quote_items"
+    ]
+  },
+  "paypal.get.v2_pricing_quote_exchange_rates_fx_id": {
+    "status": 200,
+    "fields": [
+      "exchange_rate_quotes"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_customer_disputes": {
+    "status": 200,
+    "fields": [
+      "items",
+      "links"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_customer_disputes_dispute_id": {
+    "status": 200,
+    "fields": [
+      "create_time",
+      "dispute_amount",
+      "dispute_channel",
+      "dispute_id",
+      "dispute_life_cycle_stage",
+      "dispute_outcome",
+      "dispute_state",
+      "disputed_transactions",
+      "evidences",
+      "extensions",
+      "fee_policy",
+      "history",
+      "links",
+      "messages",
+      "money_movements",
+      "offer",
+      "reason",
+      "refund_details",
+      "status",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_accept_claim": {
+    "status": 200,
+    "fields": [
+      "links"
+    ],
+    "body_fields": [
+      "accept_claim_reason",
+      "accept_claim_type",
+      "note"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_appeal": {
+    "status": 401,
+    "fields": [
+      "error",
+      "error_description"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_adjudicate": {
+    "status": 400,
+    "fields": [
+      "debug_id",
+      "details",
+      "information_link",
+      "links",
+      "message",
+      "name"
+    ],
+    "body_fields": [
+      "adjudication_outcome"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_require_evidence": {
+    "status": 400,
+    "fields": [
+      "debug_id",
+      "details",
+      "information_link",
+      "links",
+      "message",
+      "name"
+    ],
+    "body_fields": [
+      "action"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_make_offer": {
+    "status": 200,
+    "fields": [
+      "links"
+    ],
+    "body_fields": [
+      "note",
+      "offer_amount",
+      "offer_type"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_provide_evidence": {
+    "status": 200,
+    "fields": [
+      "links"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_acknowledge_return_item": {
+    "status": 401,
+    "fields": [
+      "error",
+      "error_description"
+    ],
+    "body_fields": [
+      "acknowledgement_type",
+      "note"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info": {
+    "status": 200,
+    "fields": [
+      "links"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_escalate": {
+    "status": 200,
+    "fields": [
+      "links"
+    ],
+    "body_fields": [
+      "note"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_accept_offer": {
+    "status": 401,
+    "fields": [
+      "error",
+      "error_description"
+    ],
+    "body_fields": [
+      "note"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_send_message": {
+    "status": 200,
+    "fields": [
+      "links"
+    ],
+    "body_fields": [
+      "message"
+    ]
+  },
+  "paypal.post.v1_customer_disputes_dispute_id_deny_offer": {
+    "status": 401,
+    "fields": [
+      "error",
+      "error_description"
+    ],
+    "body_fields": [
+      "note"
+    ]
+  },
+  "paypal.patch.v1_customer_disputes_dispute_id": {
+    "status": 401,
+    "fields": [
+      "error",
+      "error_description"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v3_customer_managed_accounts": {
+    "status": 201,
+    "fields": [
+      "account_id",
+      "agreements",
+      "business_entity",
+      "capabilities",
+      "external_id",
+      "financial_instruments",
+      "individual_owners",
+      "legal_country_code",
+      "links",
+      "organization",
+      "primary_currency_code",
+      "process_view",
+      "soft_descriptor",
+      "user_id"
+    ],
+    "body_fields": [
+      "agreements",
+      "business_entity",
+      "external_id",
+      "individual_owners",
+      "legal_country_code",
+      "organization",
+      "primary_currency_code",
+      "user_id"
+    ]
+  },
+  "paypal.get.v3_customer_managed_accounts": {
+    "status": 200,
+    "fields": [
+      "managed_accounts"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v3_customer_managed_accounts_id": {
+    "status": 200,
+    "fields": [
+      "account_id",
+      "agreements",
+      "business_entity",
+      "capabilities",
+      "external_id",
+      "financial_instruments",
+      "individual_owners",
+      "legal_country_code",
+      "links",
+      "organization",
+      "primary_currency_code",
+      "process_view",
+      "soft_descriptor",
+      "user_id"
+    ],
+    "body_fields": []
+  },
+  "paypal.patch.v3_customer_managed_accounts_id": {
+    "status": 200,
+    "fields": [
+      "account_id",
+      "agreements",
+      "business_entity",
+      "capabilities",
+      "external_id",
+      "individual_owners",
+      "legal_country_code",
+      "links",
+      "primary_currency_code",
+      "soft_descriptor",
+      "user_id"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v3_customer_managed_accounts_id_wallet_domains": {
+    "status": 200,
+    "fields": [
+      "links",
+      "total_items",
+      "total_pages",
+      "wallet_domains"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_customer_supporting_documents_token_upload": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.post.v3_vault_setup_tokens": {
+    "status": 200,
+    "fields": [
+      "customer",
+      "id",
+      "links",
+      "payment_source",
+      "status"
+    ],
+    "body_fields": [
+      "payment_source"
+    ]
+  },
+  "paypal.get.v3_vault_setup_tokens_setup_token_id": {
+    "status": 200,
+    "fields": [
+      "customer",
+      "id",
+      "links",
+      "payment_source",
+      "status"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v3_vault_payment_tokens": {
+    "status": 201,
+    "fields": [
+      "customer",
+      "id",
+      "links",
+      "payment_source"
+    ],
+    "body_fields": [
+      "payment_source"
+    ]
+  },
+  "paypal.get.v3_vault_payment_tokens_payment_token_id": {
+    "status": 200,
+    "fields": [
+      "customer",
+      "id",
+      "links",
+      "payment_source"
+    ],
+    "body_fields": []
+  },
+  "paypal.delete.v3_vault_payment_tokens_payment_token_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  },
+  "paypal.get.v3_vault_payment_tokens": {
+    "status": 200,
+    "fields": [
+      "customer",
+      "links",
+      "payment_tokens"
+    ],
+    "body_fields": []
+  },
+  "paypal.post.v1_checkout_payment_resources": {
+    "status": 201,
+    "fields": [
+      "create_time",
+      "id",
+      "integration_mode",
+      "line_items",
+      "links",
+      "return_url",
+      "reusable",
+      "status",
+      "type",
+      "update_time"
+    ],
+    "body_fields": [
+      "integration_mode",
+      "line_items",
+      "return_url",
+      "reusable",
+      "type"
+    ]
+  },
+  "paypal.get.v1_checkout_payment_resources": {
+    "status": 200,
+    "fields": [
+      "links",
+      "resources"
+    ],
+    "body_fields": []
+  },
+  "paypal.get.v1_checkout_payment_resources_payment_resource_id": {
+    "status": 200,
+    "fields": [
+      "create_time",
+      "id",
+      "integration_mode",
+      "line_items",
+      "links",
+      "return_url",
+      "reusable",
+      "status",
+      "type",
+      "update_time"
+    ],
+    "body_fields": []
+  },
+  "paypal.put.v1_checkout_payment_resources_payment_resource_id": {
+    "status": 400,
+    "fields": [
+      "debug_id",
+      "details",
+      "links",
+      "message",
+      "name"
+    ],
+    "body_fields": [
+      "integration_mode",
+      "line_items",
+      "return_url",
+      "reusable",
+      "type"
+    ]
+  },
+  "paypal.delete.v1_checkout_payment_resources_payment_resource_id": {
+    "status": 204,
+    "fields": [],
+    "body_fields": []
+  }
+}

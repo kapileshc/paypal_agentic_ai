@@ -1,0 +1,13 @@
+{
+  "source_sha256": "3e691b88f493846985ad9dcd269202e94326432e35ef0a09ed1c7d83de9d202a",
+  "request_entries": 116,
+  "unique_method_paths": 114,
+  "pending_review": 97,
+  "reviewed_for_discovery": 15,
+  "approval_workflow_only": 2,
+  "executable": 17,
+  "repeated_operations": [
+    "paypal.post.v1_catalogs_products",
+    "paypal.post.v2_checkout_orders_order_id_confirm_payment_source"
+  ]
+}

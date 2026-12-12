@@ -1,0 +1,1370 @@
+[
+  {
+    "size": 114,
+    "total": 10,
+    "hits": {
+      "flat": 9,
+      "scoped": 9,
+      "hierarchy": 9
+    },
+    "full_bytes": 30817,
+    "cases": [
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "paypal.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "paypal.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "paypal.get.v1_billing_plans",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "paypal.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "paypal.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "paypal.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "paypal.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "paypal.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "paypal.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "paypal.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      }
+    ]
+  },
+  {
+    "size": 500,
+    "total": 49,
+    "hits": {
+      "flat": 32,
+      "scoped": 44,
+      "hierarchy": 44
+    },
+    "full_bytes": 136608,
+    "cases": [
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "paypal.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service1.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service2.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service3.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service4.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "paypal.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service1.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service2.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service3.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service4.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "paypal.get.v1_billing_plans",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service1.get.v1_billing_plans",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service2.get.v1_billing_plans",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service3.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service4.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "paypal.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service1.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service2.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service3.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service4.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 2,
+          "hierarchy": 2
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "paypal.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service1.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service2.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service3.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service4.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "paypal.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service1.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service2.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service3.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service4.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "paypal.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service1.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service2.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service3.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "paypal.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service1.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service2.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service3.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service4.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "paypal.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service1.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service2.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service3.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service4.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "paypal.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service1.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service2.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service3.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service4.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      }
+    ]
+  },
+  {
+    "size": 1000,
+    "total": 89,
+    "hits": {
+      "flat": 35,
+      "scoped": 80,
+      "hierarchy": 80
+    },
+    "full_bytes": 274023,
+    "cases": [
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "paypal.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service1.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service2.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service3.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service4.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service5.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service6.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service7.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Which chargebacks are awaiting review?",
+        "target": "service8.get.v1_customer_disputes",
+        "ranks": {
+          "flat": null,
+          "scoped": null,
+          "hierarchy": null
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "paypal.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service1.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service2.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service3.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service4.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service5.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service6.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service7.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Show the state of checkout order ORDER-9.",
+        "target": "service8.get.v2_checkout_orders_order_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "paypal.get.v1_billing_plans",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service1.get.v1_billing_plans",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service2.get.v1_billing_plans",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service3.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service4.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service5.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service6.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service7.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What subscription plans can customers sign up for?",
+        "target": "service8.get.v1_billing_plans",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "paypal.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service1.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service2.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service3.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service4.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service5.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service6.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service7.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Pull up the reimbursement with refund identifier REF-1.",
+        "target": "service8.get.v2_payments_refunds_refund_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 2,
+          "hierarchy": 2
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "paypal.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service1.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service2.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service3.get.v1_catalogs_products",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service4.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service5.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service6.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service7.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Which products are in my merchant catalog?",
+        "target": "service8.get.v1_catalogs_products",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "paypal.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service1.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service2.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service3.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service4.get.v1_reporting_balances",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service5.get.v1_reporting_balances",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service6.get.v1_reporting_balances",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service7.get.v1_reporting_balances",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Get the latest balance in my merchant account.",
+        "target": "service8.get.v1_reporting_balances",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "paypal.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service1.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service2.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service3.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 4,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service4.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service5.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service6.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Find invoices matching my customer's search criteria.",
+        "target": "service7.post.v2_invoicing_search_invoices",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "paypal.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service1.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 2,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service2.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service3.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service4.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service5.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service6.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service7.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Where is the shipment associated with this tracking number?",
+        "target": "service8.get.v1_shipping_trackers_tracking_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "paypal.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service1.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service2.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service3.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service4.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service5.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service6.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service7.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "What types of webhook notifications are supported?",
+        "target": "service8.get.v1_notifications_webhooks_event_types",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "paypal.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 1,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service1.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 3,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service2.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": 5,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service3.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service4.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service5.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service6.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service7.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      },
+      {
+        "question": "Retrieve the payment capture record CAP-14.",
+        "target": "service8.get.v2_payments_captures_capture_id",
+        "ranks": {
+          "flat": null,
+          "scoped": 1,
+          "hierarchy": 1
+        }
+      }
+    ]
+  }
+]

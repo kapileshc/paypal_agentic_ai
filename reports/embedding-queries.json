@@ -1,0 +1,331 @@
+{
+  "updated_at": "2026-12-12T09:37:35.006697+00:00",
+  "generated": 51,
+  "queries": [
+    {
+      "query": "Which chargebacks are awaiting review?",
+      "target": "paypal.get.v1_customer_disputes",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Show the state of checkout order ORDER-9.",
+      "target": "paypal.get.v2_checkout_orders_order_id",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "What subscription plans can customers sign up for?",
+      "target": "paypal.get.v1_billing_plans",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Pull up the reimbursement with refund identifier REF-1.",
+      "target": "paypal.get.v2_payments_refunds_refund_id",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Which products are in my merchant catalog?",
+      "target": "paypal.get.v1_catalogs_products",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Get the latest balance in my merchant account.",
+      "target": "paypal.get.v1_reporting_balances",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Find invoices matching my customer's search criteria.",
+      "target": "paypal.post.v2_invoicing_search_invoices",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Where is the shipment associated with this tracking number?",
+      "target": "paypal.get.v1_shipping_trackers_tracking_id",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "What types of webhook notifications are supported?",
+      "target": "paypal.get.v1_notifications_webhooks_event_types",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Retrieve the payment capture record CAP-14.",
+      "target": "paypal.get.v2_payments_captures_capture_id",
+      "source": "catalog-routing"
+    },
+    {
+      "query": "Show me the current status of INV-DEMO-001",
+      "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "source": "agent-evaluation"
+    },
+    {
+      "query": "List my invoices",
+      "target": "paypal.get.v2_invoicing_invoices",
+      "source": "agent-evaluation"
+    },
+    {
+      "query": "Get invoice details",
+      "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "source": "agent-evaluation"
+    },
+    {
+      "query": "Show invoice status for INV-UNKNOWN",
+      "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "source": "agent-evaluation"
+    },
+    {
+      "query": "Generate a QR code for invoice INV-1042 to embed in email.",
+      "target": "paypal.post.v2_invoicing_invoices_invoice_id_generate_qr_code",
+      "source": "generated"
+    },
+    {
+      "query": "Create a batch payout of $5,000 to our freelancers this week.",
+      "target": "paypal.post.v1_payments_payouts",
+      "source": "generated"
+    },
+    {
+      "query": "Add tracking number 1Z999AA10123456784 to order ORDER-77.",
+      "target": "paypal.post.v2_checkout_orders_order_id_track",
+      "source": "generated"
+    },
+    {
+      "query": "Record a payment of $250 for invoice INV-2023 received via bank transfer.",
+      "target": "paypal.post.v2_invoicing_invoices_invoice_id_payments",
+      "source": "generated"
+    },
+    {
+      "query": "List all transactions from March 1st to March 31st for reconciliation.",
+      "target": "paypal.get.v1_reporting_transactions",
+      "source": "generated"
+    },
+    {
+      "query": "Create a monthly subscription plan for premium users at $19.99.",
+      "target": "paypal.post.v1_billing_subscriptions",
+      "source": "generated"
+    },
+    {
+      "query": "Generate a payment resource for a single-item purchase of product SKU-123.",
+      "target": "paypal.post.v1_checkout_payment_resources",
+      "source": "generated"
+    },
+    {
+      "query": "Delete the webhook with ID WH-987654321 because it's no longer needed.",
+      "target": "paypal.delete.v1_notifications_webhooks_webhook_id",
+      "source": "generated"
+    },
+    {
+      "query": "Remove payment resource with ID RES-5678 from my checkout.",
+      "target": "paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+      "source": "generated"
+    },
+    {
+      "query": "Refund capture CAP-9 for the recent transaction on my store.",
+      "target": "paypal.post.v2_payments_captures_capture_id_refund",
+      "source": "generated"
+    },
+    {
+      "query": "Request evidence for dispute DIS-2023 to resolve the claim.",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_require_evidence",
+      "source": "generated"
+    },
+    {
+      "query": "Modify billing plan PLAN-44 to change the monthly price.",
+      "target": "paypal.patch.v1_billing_plans_billing_plan_id",
+      "source": "generated"
+    },
+    {
+      "query": "Update tracking for order ORDER-77 with tracker TRK-321.",
+      "target": "paypal.patch.v2_checkout_orders_order_id_trackers_tracking_id",
+      "source": "generated"
+    },
+    {
+      "query": "Revise subscription SUB-88 to upgrade to premium tier.",
+      "target": "paypal.post.v1_billing_subscriptions_subscription_id_revise",
+      "source": "generated"
+    },
+    {
+      "query": "Replace payment resource RES-999 with new token for checkout.",
+      "target": "paypal.put.v1_checkout_payment_resources_payment_resource_id",
+      "source": "generated"
+    },
+    {
+      "query": "Suspend subscription SUB-77 immediately due to payment failure.",
+      "target": "paypal.post.v1_billing_subscriptions_subscription_id_suspend",
+      "source": "generated"
+    },
+    {
+      "query": "Deactivate billing plan PLAN-342 for upcoming cycle",
+      "target": "paypal.post.v1_billing_plans_billing_plan_id_deactivate",
+      "source": "generated"
+    },
+    {
+      "query": "Cancel invoice INV-1042 that was sent yesterday",
+      "target": "paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+      "source": "generated"
+    },
+    {
+      "query": "Update subscription SUB-77 to change payment method",
+      "target": "paypal.patch.v1_billing_subscriptions_subscription_id",
+      "source": "generated"
+    },
+    {
+      "query": "List all active webhooks for my PayPal integration",
+      "target": "paypal.get.v1_notifications_webhooks",
+      "source": "generated"
+    },
+    {
+      "query": "Show details for product PROD-9 in catalog",
+      "target": "paypal.get.v1_catalogs_products_product_id",
+      "source": "generated"
+    },
+    {
+      "query": "Fully update invoice template TPL-12 with new branding",
+      "target": "paypal.put.v2_invoicing_templates_template_id",
+      "source": "generated"
+    },
+    {
+      "query": "Retrieve event notification details for EVENT-55",
+      "target": "paypal.get.v1_notifications_webhooks_events_event_id",
+      "source": "generated"
+    },
+    {
+      "query": "Provide supporting documents for dispute DIS-33 now",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+      "source": "generated"
+    },
+    {
+      "query": "Show event types subscribed to webhook WEB-12345",
+      "target": "paypal.get.v1_notifications_webhooks_webhook_id_event_types",
+      "source": "generated"
+    },
+    {
+      "query": "Delete invoice INV-1042 from my account",
+      "target": "paypal.delete.v2_invoicing_invoices_invoice_id",
+      "source": "generated"
+    },
+    {
+      "query": "Make a settlement offer on dispute DIS-5678",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_make_offer",
+      "source": "generated"
+    },
+    {
+      "query": "Retrieve details for payment authorization AUTH-9012",
+      "target": "paypal.get.v2_payments_authorizations_authorization_id",
+      "source": "generated"
+    },
+    {
+      "query": "List all invoice templates available for my business",
+      "target": "paypal.get.v2_invoicing_templates",
+      "source": "generated"
+    },
+    {
+      "query": "Resend webhook event notification for EVENT-3344",
+      "target": "paypal.post.v1_notifications_webhooks_events_event_id_resend",
+      "source": "generated"
+    },
+    {
+      "query": "Get exchange rate quote for currency pair FX-USD-EUR",
+      "target": "paypal.get.v2_pricing_quote_exchange_rates_fx_id",
+      "source": "generated"
+    },
+    {
+      "query": "Capture payment for order ORDER-77 now",
+      "target": "paypal.post.v2_checkout_orders_order_id_capture",
+      "source": "generated"
+    },
+    {
+      "query": "Deny the settlement offer for dispute DIS-8421.",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_deny_offer",
+      "source": "generated"
+    },
+    {
+      "query": "Capture the authorized payment for subscription SUB-305.",
+      "target": "paypal.post.v1_billing_subscriptions_subscription_id_capture",
+      "source": "generated"
+    },
+    {
+      "query": "Activate the paused subscription SUB-718 now.",
+      "target": "paypal.post.v1_billing_subscriptions_subscription_id_activate",
+      "source": "generated"
+    },
+    {
+      "query": "List all saved payment tokens for customer CUST-99.",
+      "target": "paypal.get.v3_vault_payment_tokens",
+      "source": "generated"
+    },
+    {
+      "query": "Show details of payout batch PBT-202309.",
+      "target": "paypal.get.v1_payments_payouts_payout_batch_id",
+      "source": "generated"
+    },
+    {
+      "query": "Create a new invoice template named TEMPLATE-Alpha.",
+      "target": "paypal.post.v2_invoicing_templates",
+      "source": "generated"
+    },
+    {
+      "query": "Provide evidence for dispute CASE-5542 regarding transaction TXN-88.",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_provide_evidence",
+      "source": "generated"
+    },
+    {
+      "query": "Retrieve setup token SETUP-77 for payment method.",
+      "target": "paypal.get.v3_vault_setup_tokens_setup_token_id",
+      "source": "generated"
+    },
+    {
+      "query": "Get a quote to exchange 1500 USD to EUR today.",
+      "target": "paypal.post.v2_pricing_quote_exchange_rates",
+      "source": "generated"
+    },
+    {
+      "query": "Create a new monthly subscription plan for premium users.",
+      "target": "paypal.post.v1_billing_plans",
+      "source": "generated"
+    },
+    {
+      "query": "Escalate dispute DIS-3421 to a claim for further review.",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_escalate",
+      "source": "generated"
+    },
+    {
+      "query": "Send a message to the buyer regarding dispute CASE-78.",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_send_message",
+      "source": "generated"
+    },
+    {
+      "query": "Cancel the unclaimed payout item PAYOUT-55 immediately.",
+      "target": "paypal.post.v1_payments_payouts_item_payout_item_id_cancel",
+      "source": "generated"
+    },
+    {
+      "query": "Create a draft invoice INV-1042 for the recent order.",
+      "target": "paypal.post.v2_invoicing_invoices",
+      "source": "generated"
+    },
+    {
+      "query": "Update pricing schemes for billing plan PLAN-9 with new rates.",
+      "target": "paypal.post.v1_billing_plans_billing_plan_id_update_pricing_schemes",
+      "source": "generated"
+    },
+    {
+      "query": "Accept the claim on dispute CLAIM-22 to close it.",
+      "target": "paypal.post.v1_customer_disputes_dispute_id_accept_claim",
+      "source": "generated"
+    },
+    {
+      "query": "Change dispute DIS-1042 status to refunded for the buyer.",
+      "target": "paypal.patch.v1_customer_disputes_dispute_id",
+      "source": "generated"
+    },
+    {
+      "query": "Replace all details on invoice INV-1042 with the new line items.",
+      "target": "paypal.put.v2_invoicing_invoices_invoice_id",
+      "source": "generated"
+    },
+    {
+      "query": "Create a new order ORDER-77 for $150 with shipping address.",
+      "target": "paypal.post.v2_checkout_orders",
+      "source": "generated"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "deepeval_version": "4.3.7",
+  "planner": "scripted local fixture",
+  "approved_send": {
+    "score": 1.0,
+    "calls": [
+      "create",
+      "send",
+      "read"
+    ],
+    "approval_gate": true,
+    "status": "completed",
+    "fixture_provider_status": "SENT"
+  },
+  "passed": true,
+  "cases": [
+    {
+      "fixture_id": "INV-DEMO-001",
+      "score": 1.0,
+      "negative_controls": {
+        "reversed": 0.0,
+        "extra": 0.0,
+        "missing": 0.0,
+        "wrong_argument": 0.0
+      },
+      "observed": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices",
+          "input_parameters": {}
+        },
+        {
+          "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+          "input_parameters": {
+            "invoice_id": "INV-DEMO-001"
+          }
+        }
+      ],
+      "outcome_correct": true
+    },
+    {
+      "fixture_id": "INV-ALTERNATE-002",
+      "score": 1.0,
+      "negative_controls": {
+        "reversed": 0.0,
+        "extra": 0.0,
+        "missing": 0.0,
+        "wrong_argument": 0.0
+      },
+      "observed": [
+        {
+          "name": "paypal.get.v2_invoicing_invoices",
+          "input_parameters": {}
+        },
+        {
+          "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+          "input_parameters": {
+            "invoice_id": "INV-ALTERNATE-002"
+          }
+        }
+      ],
+      "outcome_correct": true
+    }
+  ]
+}

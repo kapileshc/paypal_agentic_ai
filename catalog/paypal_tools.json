@@ -1,0 +1,4171 @@
+{
+  "source_sha256": "3e691b88f493846985ad9dcd269202e94326432e35ef0a09ed1c7d83de9d202a",
+  "operations": [
+    {
+      "name": "paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+      "method": "DELETE",
+      "path": "/v1/checkout/payment-resources/:payment_resource_id",
+      "path_parameters": [
+        "payment_resource_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Links and Buttons",
+            "Delete a payment resource"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "payment_resource_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.delete.v1_notifications_webhooks_webhook_id",
+      "method": "DELETE",
+      "path": "/v1/notifications/webhooks/:webhook_id",
+      "path_parameters": [
+        "webhook_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Delete webhook"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.delete.v2_invoicing_invoices_invoice_id",
+      "method": "DELETE",
+      "path": "/v2/invoicing/invoices/:invoice_id",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Delete invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+      "method": "DELETE",
+      "path": "/v2/invoicing/invoices/:invoice_id/payments/:transaction_id",
+      "path_parameters": [
+        "invoice_id",
+        "transaction_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Delete external payment"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "invoice_payment_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+      "method": "DELETE",
+      "path": "/v2/invoicing/invoices/:invoice_id/refunds/:transaction_id",
+      "path_parameters": [
+        "invoice_id",
+        "transaction_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Delete external refund"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "invoice_refund_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.delete.v2_invoicing_templates_template_id",
+      "method": "DELETE",
+      "path": "/v2/invoicing/templates/:template_id",
+      "path_parameters": [
+        "template_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Templates",
+            "Delete template"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "invoice_template_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.delete.v3_vault_payment_tokens_payment_token_id",
+      "method": "DELETE",
+      "path": "/v3/vault/payment-tokens/:payment_token_id",
+      "path_parameters": [
+        "payment_token_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Method Tokens",
+            "Vault Payment Source - Payment token",
+            "Delete payment token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Auth-Assertion"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "payment_token_id",
+            "paypal_auth_assertion"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_billing_plans",
+      "method": "GET",
+      "path": "/v1/billing/plans",
+      "path_parameters": [],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "List plans"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "product_id",
+            "plan_ids",
+            "page_size",
+            "page",
+            "total_required"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "billing_plan_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "product_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_billing_plans_billing_plan_id",
+      "method": "GET",
+      "path": "/v1/billing/plans/:billing_plan_id",
+      "path_parameters": [
+        "billing_plan_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "Show plan details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "billing_plan_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_billing_subscriptions_subscription_id",
+      "method": "GET",
+      "path": "/v1/billing/subscriptions/:subscription_id",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Show subscription details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "fields"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "subscription_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_billing_subscriptions_subscription_id_transactions",
+      "method": "GET",
+      "path": "/v1/billing/subscriptions/:subscription_id/transactions",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "List transactions for subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "start_time",
+            "end_time"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_catalogs_products",
+      "method": "GET",
+      "path": "/v1/catalogs/products",
+      "path_parameters": [],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Catalog Products",
+            "List products"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "page_size",
+            "page",
+            "total_required"
+          ],
+          "header_names": [
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer",
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_catalogs_products_product_id",
+      "method": "GET",
+      "path": "/v1/catalogs/products/:product_id",
+      "path_parameters": [
+        "product_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Catalog Products",
+            "Show product details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "product_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_checkout_payment_resources",
+      "method": "GET",
+      "path": "/v1/checkout/payment-resources",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Links and Buttons",
+            "List payment resources"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "page_size",
+            "page_token",
+            "total_required"
+          ],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_checkout_payment_resources_payment_resource_id",
+      "method": "GET",
+      "path": "/v1/checkout/payment-resources/:payment_resource_id",
+      "path_parameters": [
+        "payment_resource_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Links and Buttons",
+            "Retrieve a payment resource"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "payment_resource_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_customer_disputes",
+      "method": "GET",
+      "path": "/v1/customer/disputes",
+      "path_parameters": [],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "List disputes"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "start_time",
+            "disputed_transaction_id",
+            "page_size",
+            "next_page_token",
+            "dispute_state",
+            "update_time_before",
+            "update_time_after"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_customer_disputes_dispute_id",
+      "method": "GET",
+      "path": "/v1/customer/disputes/:dispute_id",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Show dispute details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_identity_oauth2_userinfo",
+      "method": "GET",
+      "path": "/v1/identity/oauth2/userinfo",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Authorization",
+            "User Info"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "schema"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_notifications_webhooks",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "List webhooks"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "anchor_type",
+            "anchor_type"
+          ],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_notifications_webhooks_event_types",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks-event-types",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "List available events"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_notifications_webhooks_events",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks-events",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "List event notifications"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "page_size",
+            "start_time",
+            "end_time",
+            "transaction_id",
+            "event_type",
+            "move_to",
+            "offset",
+            "prev_offset",
+            "index_id"
+          ],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "capture_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_notifications_webhooks_events_event_id",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks-events/:event_id",
+      "path_parameters": [
+        "event_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Show event notification details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "event_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_notifications_webhooks_webhook_id",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks/:webhook_id",
+      "path_parameters": [
+        "webhook_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Show webhook details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_notifications_webhooks_webhook_id_event_types",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks/:webhook_id/event-types",
+      "path_parameters": [
+        "webhook_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "List event subscriptions for webhook"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_payments_payouts_item_payout_item_id",
+      "method": "GET",
+      "path": "/v1/payments/payouts-item/:payout_item_id",
+      "path_parameters": [
+        "payout_item_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payouts",
+            "Show payout item details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "payout_item_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_payments_payouts_payout_batch_id",
+      "method": "GET",
+      "path": "/v1/payments/payouts/:payout_batch_id",
+      "path_parameters": [
+        "payout_batch_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payouts",
+            "Show payout batch details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "fields",
+            "page",
+            "page_size",
+            "total_required"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "payout_batch_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_reporting_balances",
+      "method": "GET",
+      "path": "/v1/reporting/balances",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Transaction Search",
+            "List all balances"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "as_of_time",
+            "currency_code",
+            "include_crypto_currencies"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v1_reporting_transactions",
+      "method": "GET",
+      "path": "/v1/reporting/transactions",
+      "path_parameters": [],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Transaction Search",
+            "List transactions"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "fields",
+            "start_date",
+            "end_date",
+            "transaction_id",
+            "transaction_type",
+            "transaction_status",
+            "transaction_amount",
+            "transaction_currency",
+            "payment_instrument_type",
+            "balance_affecting_records_only",
+            "terminal_id",
+            "store_id",
+            "page",
+            "page_size"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v1_shipping_trackers_tracking_id",
+      "method": "GET",
+      "path": "/v1/shipping/trackers/:tracking_id",
+      "path_parameters": [
+        "tracking_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Shipment Tracking",
+            "Show tracking information"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "tracking_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v2_checkout_orders_order_id",
+      "method": "GET",
+      "path": "/v2/checkout/orders/:order_id",
+      "path_parameters": [
+        "order_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Show order details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v2_invoicing_invoices",
+      "method": "GET",
+      "path": "/v2/invoicing/invoices",
+      "path_parameters": [],
+      "review_status": "reviewed_for_discovery",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "List invoices"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "page",
+            "page_size",
+            "total_required",
+            "fields"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "contract": {
+        "description": "List merchant invoices by page",
+        "required_scopes": [
+          "invoices:read"
+        ],
+        "provider_scope": "https://uri.paypal.com/services/invoicing/invoices/read",
+        "reference": "https://developer.paypal.com/api/invoicing/v2/invoices-list",
+        "mutates": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "total_required": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v2_invoicing_invoices_invoice_id",
+      "method": "GET",
+      "path": "/v2/invoicing/invoices/:invoice_id",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "reviewed_for_discovery",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Show invoice details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "invoice_id"
+          ]
+        }
+      ],
+      "contract": {
+        "description": "Get invoice status and details by invoice ID",
+        "required_scopes": [
+          "invoices:read"
+        ],
+        "provider_scope": "https://uri.paypal.com/services/invoicing/invoices/read",
+        "reference": "https://developer.paypal.com/api/invoicing/v2/invoices-get",
+        "mutates": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "invoice_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "invoice_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v2_invoicing_templates",
+      "method": "GET",
+      "path": "/v2/invoicing/templates",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Templates",
+            "List templates"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "fields",
+            "page",
+            "page_size"
+          ],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v2_invoicing_templates_template_id",
+      "method": "GET",
+      "path": "/v2/invoicing/templates/:template_id",
+      "path_parameters": [
+        "template_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Templates",
+            "Show template details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "invoice_template_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v2_payments_authorizations_authorization_id",
+      "method": "GET",
+      "path": "/v2/payments/authorizations/:authorization_id",
+      "path_parameters": [
+        "authorization_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Show details for authorized payment"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "authorization_id",
+            "base_url",
+            "mock_issue"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v2_payments_captures_capture_id",
+      "method": "GET",
+      "path": "/v2/payments/captures/:capture_id",
+      "path_parameters": [
+        "capture_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Show captured payment details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "mock_issue"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v2_payments_refunds_refund_id",
+      "method": "GET",
+      "path": "/v2/payments/refunds/:refund_id",
+      "path_parameters": [
+        "refund_id"
+      ],
+      "review_status": "reviewed_chat_read",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Show refund details"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "refund_id"
+          ]
+        }
+      ],
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.get.v2_pricing_quote_exchange_rates_fx_id",
+      "method": "GET",
+      "path": "/v2/pricing/quote-exchange-rates/{{fx_id}}",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Currency Exchange",
+            "Get currency exchange quote"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "fx_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v3_customer_managed_accounts",
+      "method": "GET",
+      "path": "/v3/customer/managed-accounts",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Onboarding (Limited Release)",
+            "Manage Accounts",
+            "Search managed account through external id"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "external_id",
+            "views"
+          ],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "managed_path_external_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v3_customer_managed_accounts_id",
+      "method": "GET",
+      "path": "/v3/customer/managed-accounts/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Onboarding (Limited Release)",
+            "Manage Accounts",
+            "Search managed account by Seller Id"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "views"
+          ],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "managed_path_account_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v3_customer_managed_accounts_id_wallet_domains",
+      "method": "GET",
+      "path": "/v3/customer/managed-accounts/:id/wallet-domains",
+      "path_parameters": [
+        "id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Onboarding (Limited Release)",
+            "Manage Accounts",
+            "Shows collection of registered wallet domains"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "managed_path_account_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v3_vault_payment_tokens",
+      "method": "GET",
+      "path": "/v3/vault/payment-tokens",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Method Tokens",
+            "Vault Payment Source - Payment token",
+            "List all payment tokens for customer"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "page_size",
+            "page",
+            "total_required",
+            "customer_id"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Auth-Assertion"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "vault_customer_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v3_vault_payment_tokens_payment_token_id",
+      "method": "GET",
+      "path": "/v3/vault/payment-tokens/:payment_token_id",
+      "path_parameters": [
+        "payment_token_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Method Tokens",
+            "Vault Payment Source - Payment token",
+            "Retrieve a payment token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Auth-Assertion"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "payment_token_id",
+            "paypal_auth_assertion"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.get.v3_vault_setup_tokens_setup_token_id",
+      "method": "GET",
+      "path": "/v3/vault/setup-tokens/:setup_token_id",
+      "path_parameters": [
+        "setup_token_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Method Tokens",
+            "Vault Payment Source - Setup Tokens",
+            "Retrieve a setup token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Auth-Assertion"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "setup_token_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v1_billing_plans_billing_plan_id",
+      "method": "PATCH",
+      "path": "/v1/billing/plans/:billing_plan_id",
+      "path_parameters": [
+        "billing_plan_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "Update plan"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "billing_plan_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v1_billing_subscriptions_subscription_id",
+      "method": "PATCH",
+      "path": "/v1/billing/subscriptions/:subscription_id",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Update subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v1_catalogs_products_product_id",
+      "method": "PATCH",
+      "path": "/v1/catalogs/products/:product_id",
+      "path_parameters": [
+        "product_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Catalog Products",
+            "Update product"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "product_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v1_customer_disputes_dispute_id",
+      "method": "PATCH",
+      "path": "/v1/customer/disputes/:dispute_id",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Partially update dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v1_notifications_webhooks_webhook_id",
+      "method": "PATCH",
+      "path": "/v1/notifications/webhooks/:webhook_id",
+      "path_parameters": [
+        "webhook_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Update webhook"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v2_checkout_orders_order_id",
+      "method": "PATCH",
+      "path": "/v2/checkout/orders/:order_id",
+      "path_parameters": [
+        "order_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Update order"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v2_checkout_orders_order_id_trackers_tracking_id",
+      "method": "PATCH",
+      "path": "/v2/checkout/orders/:order_id/trackers/:tracking_id",
+      "path_parameters": [
+        "order_id",
+        "tracking_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Update tracking information for an order"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "tracking_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.patch.v3_customer_managed_accounts_id",
+      "method": "PATCH",
+      "path": "/v3/customer/managed-accounts/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Onboarding (Limited Release)",
+            "Manage Accounts",
+            "Partially updates information for a managed account"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Accept",
+            "Prefer",
+            "Prefer",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "managed_path_account_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_plans",
+      "method": "POST",
+      "path": "/v1/billing/plans",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "Create plan"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "product_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_plans_billing_plan_id_activate",
+      "method": "POST",
+      "path": "/v1/billing/plans/:billing_plan_id/activate",
+      "path_parameters": [
+        "billing_plan_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "Activate plan"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "billing_plan_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_plans_billing_plan_id_deactivate",
+      "method": "POST",
+      "path": "/v1/billing/plans/:billing_plan_id/deactivate",
+      "path_parameters": [
+        "billing_plan_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "Deactivate plan"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "billing_plan_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_plans_billing_plan_id_update_pricing_schemes",
+      "method": "POST",
+      "path": "/v1/billing/plans/:billing_plan_id/update-pricing-schemes",
+      "path_parameters": [
+        "billing_plan_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Plans",
+            "Update pricing"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "billing_plan_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_subscriptions",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Create subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "billing_plan_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "tomorrow"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_subscriptions_subscription_id_activate",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/:subscription_id/activate",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Activate subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_subscriptions_subscription_id_cancel",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/:subscription_id/cancel",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Cancel subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_subscriptions_subscription_id_capture",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/:subscription_id/capture",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Capture authorized payment on subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_subscriptions_subscription_id_revise",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/:subscription_id/revise",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Revise plan or quantity of subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "billing_plan_id",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_billing_subscriptions_subscription_id_suspend",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/:subscription_id/suspend",
+      "path_parameters": [
+        "subscription_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Subscriptions",
+            "Suspend subscription"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_catalogs_products",
+      "method": "POST",
+      "path": "/v1/catalogs/products",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Subscriptions",
+            "Catalog Products",
+            "Create product"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        },
+        {
+          "location": [
+            "Webhooks",
+            "Trigger a sample event"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_checkout_payment_resources",
+      "method": "POST",
+      "path": "/v1/checkout/payment-resources",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Links and Buttons",
+            "Creates a payment resource for a single-item purchase"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "PayPal-Request-Id"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_accept_claim",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/accept-claim",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Accept claim"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_accept_offer",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/accept-offer",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Accept offer to resolve dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_acknowledge_return_item",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/acknowledge-return-item",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Acknowledge returned item"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_adjudicate",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/adjudicate",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Settle dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_appeal",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/appeal",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Appeal dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_deny_offer",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/deny-offer",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Deny offer to resolve dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_escalate",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/escalate",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Escalate dispute to claim"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_make_offer",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/make-offer",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Make offer to resolve dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_provide_evidence",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/provide-evidence",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Provide evidence"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": "formdata",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/provide-supporting-info",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Provide supporting information for dispute"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_require_evidence",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/require-evidence",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Update dispute status"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_disputes_dispute_id_send_message",
+      "method": "POST",
+      "path": "/v1/customer/disputes/:dispute_id/send-message",
+      "path_parameters": [
+        "dispute_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Disputes",
+            "Send message about dispute to other party"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "dispute_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_customer_supporting_documents_token_upload",
+      "method": "POST",
+      "path": "/v1/customer/supporting-documents/:token/upload",
+      "path_parameters": [
+        "token"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Onboarding (Limited Release)",
+            "Manage Accounts",
+            "Upload document by verification token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "formdata",
+          "variable_references": [
+            "base_url",
+            "managed_path_upload_document_type",
+            "managed_path_upload_verification_token"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_identity_generate_token",
+      "method": "POST",
+      "path": "/v1/identity/generate-token",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Authorization",
+            "Generate client_token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_notifications_simulate_event",
+      "method": "POST",
+      "path": "/v1/notifications/simulate-event",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Simulate webhook event"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id",
+            "webhook_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_notifications_verify_webhook_signature",
+      "method": "POST",
+      "path": "/v1/notifications/verify-webhook-signature",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Verify webhook signature"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "event_auth_algo",
+            "event_cert_url",
+            "event_transmission_id",
+            "event_transmission_sig",
+            "event_transmission_time",
+            "event_webhook_payload",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_notifications_webhooks",
+      "method": "POST",
+      "path": "/v1/notifications/webhooks",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Create webhook"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_notifications_webhooks_events_event_id_resend",
+      "method": "POST",
+      "path": "/v1/notifications/webhooks-events/:event_id/resend",
+      "path_parameters": [
+        "event_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Webhooks",
+            "Resend event notification"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "event_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "webhook_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_oauth2_token",
+      "method": "POST",
+      "path": "/v1/oauth2/token",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Authorization",
+            "Generate access_token"
+          ],
+          "auth_type": "basic",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "urlencoded",
+          "variable_references": [
+            "authorization_code",
+            "base_url",
+            "client_id",
+            "client_secret",
+            "refresh_token"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_oauth2_token_terminate",
+      "method": "POST",
+      "path": "/v1/oauth2/token/terminate",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Authorization",
+            "Terminate access_token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "urlencoded",
+          "variable_references": [
+            "access_token",
+            "authorization_code",
+            "base_url",
+            "refresh_token"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_payments_payouts",
+      "method": "POST",
+      "path": "/v1/payments/payouts",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payouts",
+            "Create batch payout"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_payments_payouts_item_payout_item_id_cancel",
+      "method": "POST",
+      "path": "/v1/payments/payouts-item/:payout_item_id/cancel",
+      "path_parameters": [
+        "payout_item_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payouts",
+            "Cancel unclaimed payout item"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "unclaimed_payout_item_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v1_shipping_trackers_batch",
+      "method": "POST",
+      "path": "/v1/shipping/trackers-batch",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Shipment Tracking",
+            "Add tracking information for multiple PayPal transactions"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "todays_date",
+            "tracking_number"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_checkout_orders",
+      "method": "POST",
+      "path": "/v2/checkout/orders",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Create order"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_intent",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_checkout_orders_order_id_authorize",
+      "method": "POST",
+      "path": "/v2/checkout/orders/:order_id/authorize",
+      "path_parameters": [
+        "order_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Authorize payment for order"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_checkout_orders_order_id_capture",
+      "method": "POST",
+      "path": "/v2/checkout/orders/:order_id/capture",
+      "path_parameters": [
+        "order_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Capture payment for order"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_checkout_orders_order_id_confirm_payment_source",
+      "method": "POST",
+      "path": "/v2/checkout/orders/:order_id/confirm-payment-source",
+      "path_parameters": [
+        "order_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Confirm Payment Source"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed"
+          ]
+        },
+        {
+          "location": [
+            "Orders",
+            "Confirm Payment Source - 3DS"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "card_verification_method",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_checkout_orders_order_id_track",
+      "method": "POST",
+      "path": "/v2/checkout/orders/:order_id/track",
+      "path_parameters": [
+        "order_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Orders",
+            "Add tracking information for an order"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Prefer",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "mock_issue",
+            "order_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "tracking_number"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_generate_next_invoice_number",
+      "method": "POST",
+      "path": "/v2/invoicing/generate-next-invoice-number",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Generate invoice number"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices",
+      "path_parameters": [],
+      "review_status": "approval_workflow_only",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Create draft invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Accept",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "draft_invoice_number",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "adapters": [
+        "paypal_sandbox_create_and_send"
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/:invoice_id/cancel",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Cancel sent invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices_invoice_id_generate_qr_code",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/:invoice_id/generate-qr-code",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Generate QR code"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices_invoice_id_payments",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/:invoice_id/payments",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Record payment for invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices_invoice_id_refunds",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/:invoice_id/refunds",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Record refund for invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices_invoice_id_remind",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/:invoice_id/remind",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Send invoice reminder"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_invoices_invoice_id_send",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/:invoice_id/send",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "approval_workflow_only",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Send invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "adapters": [
+        "paypal_sandbox_create_and_send"
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_search_invoices",
+      "method": "POST",
+      "path": "/v2/invoicing/search-invoices",
+      "path_parameters": [],
+      "review_status": "reviewed_for_discovery",
+      "executable": true,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Search for invoices"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "page",
+            "page_size",
+            "total_required"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ],
+      "contract": {
+        "description": "Find existing invoices by exact total amount and currency",
+        "required_scopes": [
+          "invoices:read"
+        ],
+        "provider_scope": "https://uri.paypal.com/services/invoicing/invoices/read",
+        "reference": "https://developer.paypal.com/api/invoicing/v2/invoices-search",
+        "mutates": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "adapters": [
+        "fixture",
+        "paypal_sandbox_read"
+      ]
+    },
+    {
+      "name": "paypal.post.v2_invoicing_templates",
+      "method": "POST",
+      "path": "/v2/invoicing/templates",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Templates",
+            "Create template"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_payments_authorizations_authorization_id_capture",
+      "method": "POST",
+      "path": "/v2/payments/authorizations/:authorization_id/capture",
+      "path_parameters": [
+        "authorization_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Capture authorized payment"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "authorization_id",
+            "base_url",
+            "mock_issue",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_payments_authorizations_authorization_id_reauthorize",
+      "method": "POST",
+      "path": "/v2/payments/authorizations/:authorization_id/reauthorize",
+      "path_parameters": [
+        "authorization_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Reauthorize authorized payment"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "authorization_id",
+            "base_url",
+            "mock_issue",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_payments_authorizations_authorization_id_void",
+      "method": "POST",
+      "path": "/v2/payments/authorizations/:authorization_id/void",
+      "path_parameters": [
+        "authorization_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Void authorized payment"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": null,
+          "variable_references": [
+            "authorization_id",
+            "base_url",
+            "mock_issue",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_payments_captures_capture_id_refund",
+      "method": "POST",
+      "path": "/v2/payments/captures/:capture_id/refund",
+      "path_parameters": [
+        "capture_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payments",
+            "Refund captured payment"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer",
+            "PayPal-Mock-Response"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "mock_issue",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v2_pricing_quote_exchange_rates",
+      "method": "POST",
+      "path": "/v2/pricing/quote-exchange-rates",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Currency Exchange",
+            "Create currency exchange quote"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "access_token",
+            "base_url"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v3_customer_managed_accounts",
+      "method": "POST",
+      "path": "/v3/customer/managed-accounts",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Onboarding (Limited Release)",
+            "Manage Accounts",
+            "Create managed account"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "Accept",
+            "Prefer",
+            "Prefer",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "managed_path_organization"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v3_vault_payment_tokens",
+      "method": "POST",
+      "path": "/v3/vault/payment-tokens",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Method Tokens",
+            "Vault Payment Source - Payment token",
+            "Create payment token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Auth-Assertion"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "paypal_auth_assertion",
+            "setup_token_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.post.v3_vault_setup_tokens",
+      "method": "POST",
+      "path": "/v3/vault/setup-tokens",
+      "path_parameters": [],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Method Tokens",
+            "Vault Payment Source - Setup Tokens",
+            "Create a setup token"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Auth-Assertion"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "card_number",
+            "paypal_auth_assertion"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.put.v1_checkout_payment_resources_payment_resource_id",
+      "method": "PUT",
+      "path": "/v1/checkout/payment-resources/:payment_resource_id",
+      "path_parameters": [
+        "payment_resource_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Payment Links and Buttons",
+            "Replace a payment resource"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "payment_resource_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.put.v1_shipping_trackers_tracking_id",
+      "method": "PUT",
+      "path": "/v1/shipping/trackers/:tracking_id",
+      "path_parameters": [
+        "tracking_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Shipment Tracking",
+            "Update or cancel tracking information for PayPal transaction"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "capture_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal",
+            "tracking_id",
+            "tracking_number"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.put.v2_invoicing_invoices_invoice_id",
+      "method": "PUT",
+      "path": "/v2/invoicing/invoices/:invoice_id",
+      "path_parameters": [
+        "invoice_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Invoices",
+            "Fully update invoice"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [
+            "send_to_recipient",
+            "send_to_invoicer"
+          ],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paypal.put.v2_invoicing_templates_template_id",
+      "method": "PUT",
+      "path": "/v2/invoicing/templates/:template_id",
+      "path_parameters": [
+        "template_id"
+      ],
+      "review_status": "pending",
+      "executable": false,
+      "sources": [
+        {
+          "location": [
+            "Invoices",
+            "Templates",
+            "Fully update template"
+          ],
+          "auth_type": "bearer",
+          "query_parameters": [],
+          "header_names": [
+            "Content-Type",
+            "PayPal-Request-Id",
+            "PayPal-Client-Metadata-Id",
+            "PayPal-Partner-Attribution-Id",
+            "PayPal-Auth-Assertion",
+            "Prefer",
+            "Prefer"
+          ],
+          "body_mode": "raw",
+          "variable_references": [
+            "base_url",
+            "invoice_template_id",
+            "paypal_auth_assertion",
+            "paypal_client_metadata_Id",
+            "paypal_partner_attribution_id",
+            "prefer_representation_detailed",
+            "prefer_representation_minimal"
+          ]
+        }
+      ]
+    }
+  ]
+}

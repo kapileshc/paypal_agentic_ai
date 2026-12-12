@@ -1,0 +1,687 @@
+[
+  {
+    "size": 50,
+    "total": 6,
+    "hits": {
+      "keyword": 3,
+      "vector": 5,
+      "hybrid": 4
+    },
+    "cases": [
+      {
+        "query": "Browse my merchant billing records one page at a time",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+            "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+          ],
+          "vector": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v3_customer_managed_accounts_id"
+          ],
+          "hybrid": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id"
+          ]
+        }
+      },
+      {
+        "query": "Pull up the invoice register",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id"
+          ],
+          "vector": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "paypal.get.v2_invoicing_invoices",
+            "paypal.get.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "paypal.get.v2_invoicing_invoices"
+          ]
+        }
+      },
+      {
+        "query": "Has invoice INV-DEMO-001 been paid yet?",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id"
+          ],
+          "vector": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id"
+          ]
+        }
+      },
+      {
+        "query": "Fetch the details for billing document INV-DEMO-001",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id_transactions",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+            "fixture.service0.paypal.get.v1_notifications_webhooks_webhook_id_event_types"
+          ],
+          "vector": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id"
+          ]
+        }
+      },
+      {
+        "query": "Read the engineering guide about payment timeouts",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v3_vault_payment_tokens_payment_token_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id"
+          ],
+          "vector": [
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_checkout_payment_resources",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+            "fixture.service0.paypal.get.v2_payments_captures_capture_id",
+            "fixture.service0.paypal.get.v3_vault_payment_tokens"
+          ]
+        }
+      },
+      {
+        "query": "Find supporting documentation about the project architecture",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "knowledge.search"
+          ],
+          "vector": [
+            "knowledge.search",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources"
+          ],
+          "hybrid": [
+            "knowledge.search",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "size": 100,
+    "total": 6,
+    "hits": {
+      "keyword": 2,
+      "vector": 3,
+      "hybrid": 2
+    },
+    "cases": [
+      {
+        "query": "Browse my merchant billing records one page at a time",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+            "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+          ],
+          "vector": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v3_customer_managed_accounts_id"
+          ],
+          "hybrid": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id"
+          ]
+        }
+      },
+      {
+        "query": "Pull up the invoice register",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "vector": [
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_refunds"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ]
+        }
+      },
+      {
+        "query": "Has invoice INV-DEMO-001 been paid yet?",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "vector": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind"
+          ]
+        }
+      },
+      {
+        "query": "Fetch the details for billing document INV-DEMO-001",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id_transactions"
+          ],
+          "vector": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+            "paypal.get.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id",
+            "fixture.service0.paypal.get.v1_catalogs_products_product_id"
+          ]
+        }
+      },
+      {
+        "query": "Read the engineering guide about payment timeouts",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v3_vault_payment_tokens_payment_token_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources"
+          ],
+          "vector": [
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id",
+            "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources",
+            "fixture.service0.paypal.post.v1_payments_payouts"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_checkout_payment_resources",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.post.v2_checkout_orders_order_id_confirm_payment_source",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id"
+          ]
+        }
+      },
+      {
+        "query": "Find supporting documentation about the project architecture",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload"
+          ],
+          "vector": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id"
+          ],
+          "hybrid": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "size": 500,
+    "total": 6,
+    "hits": {
+      "keyword": 2,
+      "vector": 2,
+      "hybrid": 2
+    },
+    "cases": [
+      {
+        "query": "Browse my merchant billing records one page at a time",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+            "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+          ],
+          "vector": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service1.paypal.get.v1_billing_plans",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service3.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_billing_plans"
+          ],
+          "hybrid": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service1.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id"
+          ]
+        }
+      },
+      {
+        "query": "Pull up the invoice register",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "vector": [
+            "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service2.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service3.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service3.paypal.post.v2_invoicing_generate_next_invoice_number"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments",
+            "fixture.service1.paypal.post.v2_invoicing_generate_next_invoice_number"
+          ]
+        }
+      },
+      {
+        "query": "Has invoice INV-DEMO-001 been paid yet?",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "vector": [
+            "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service1.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service3.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+            "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service1.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number"
+          ]
+        }
+      },
+      {
+        "query": "Fetch the details for billing document INV-DEMO-001",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service1.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service2.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service3.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id"
+          ],
+          "vector": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service4.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service2.paypal.get.v1_billing_plans_billing_plan_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service2.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service4.paypal.get.v1_billing_plans_billing_plan_id"
+          ]
+        }
+      },
+      {
+        "query": "Read the engineering guide about payment timeouts",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id"
+          ],
+          "vector": [
+            "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service3.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service1.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service4.paypal.get.v1_payments_payouts_payout_batch_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_checkout_payment_resources",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message"
+          ]
+        }
+      },
+      {
+        "query": "Find supporting documentation about the project architecture",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message"
+          ],
+          "vector": [
+            "knowledge.search",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+          ],
+          "hybrid": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "size": 1000,
+    "total": 6,
+    "hits": {
+      "keyword": 2,
+      "vector": 2,
+      "hybrid": 2
+    },
+    "cases": [
+      {
+        "query": "Browse my merchant billing records one page at a time",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+            "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+          ],
+          "vector": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service8.paypal.get.v1_billing_plans",
+            "fixture.service1.paypal.get.v1_billing_plans",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service6.paypal.get.v1_billing_plans"
+          ],
+          "hybrid": [
+            "paypal.get.v2_invoicing_invoices",
+            "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service8.paypal.get.v1_billing_plans",
+            "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+            "fixture.service1.paypal.get.v1_billing_plans"
+          ]
+        }
+      },
+      {
+        "query": "Pull up the invoice register",
+        "target": "paypal.get.v2_invoicing_invoices",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "vector": [
+            "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service2.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service4.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service3.paypal.post.v2_invoicing_invoices_invoice_id_remind"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service1.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_payments"
+          ]
+        }
+      },
+      {
+        "query": "Has invoice INV-DEMO-001 been paid yet?",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+            "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+          ],
+          "vector": [
+            "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service1.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service3.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service6.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+            "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+            "fixture.service1.paypal.delete.v2_invoicing_invoices_invoice_id",
+            "fixture.service1.paypal.put.v2_invoicing_invoices_invoice_id"
+          ]
+        }
+      },
+      {
+        "query": "Fetch the details for billing document INV-DEMO-001",
+        "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service1.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service2.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service3.paypal.post.v1_customer_supporting_documents_token_upload",
+            "fixture.service4.paypal.post.v1_customer_supporting_documents_token_upload"
+          ],
+          "vector": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service4.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service7.paypal.get.v1_billing_plans_billing_plan_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service2.paypal.get.v1_billing_plans_billing_plan_id",
+            "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id"
+          ]
+        }
+      },
+      {
+        "query": "Read the engineering guide about payment timeouts",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service4.paypal.post.v1_customer_disputes_dispute_id_send_message"
+          ],
+          "vector": [
+            "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service3.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service1.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service7.paypal.get.v1_payments_payouts_payout_batch_id"
+          ],
+          "hybrid": [
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message"
+          ]
+        }
+      },
+      {
+        "query": "Find supporting documentation about the project architecture",
+        "target": "knowledge.search",
+        "rankings": {
+          "keyword": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message"
+          ],
+          "vector": [
+            "knowledge.search",
+            "fixture.service7.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service6.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+          ],
+          "hybrid": [
+            "knowledge.search",
+            "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+            "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+          ]
+        }
+      }
+    ]
+  }
+]

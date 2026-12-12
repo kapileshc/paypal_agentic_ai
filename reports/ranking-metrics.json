@@ -1,0 +1,1281 @@
+{
+  "framework": "ir-measures",
+  "version": "0.4.3",
+  "input_sha256": "9cbcadcb16c25e14aa854226906d3520c928792d4fef5f34ee5950c8c8b0d7de",
+  "groups": {
+    "50": {
+      "keyword": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.5,
+          "RR@5": 0.375,
+          "nDCG@5": 0.4051127596788988
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+              "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.43067655807339306,
+              "RR@5": 0.25
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id_transactions",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+              "fixture.service0.paypal.get.v1_notifications_webhooks_webhook_id_event_types"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v3_vault_payment_tokens_payment_token_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "vector": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.8333333333333334,
+          "RR@5": 0.5416666666666666,
+          "nDCG@5": 0.6154226775360513
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v3_customer_managed_accounts_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "paypal.get.v2_invoicing_invoices",
+              "paypal.get.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.6309297535714575,
+              "RR@5": 0.5
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.6309297535714575,
+              "RR@5": 0.5
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.43067655807339306,
+              "RR@5": 0.25
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "hybrid": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.6666666666666666,
+          "RR@5": 0.4222222222222222,
+          "nDCG@5": 0.48114213453909027
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "paypal.get.v2_invoicing_invoices"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.38685280723454163,
+              "RR@5": 0.2
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.5,
+              "RR@5": 0.3333333333333333
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.get.v1_checkout_payment_resources",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+              "fixture.service0.paypal.get.v2_payments_captures_capture_id",
+              "fixture.service0.paypal.get.v3_vault_payment_tokens"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      }
+    },
+    "100": {
+      "keyword": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+              "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id_transactions"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v3_vault_payment_tokens_payment_token_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "vector": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.5,
+          "RR@5": 0.375,
+          "nDCG@5": 0.4051127596788988
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v3_customer_managed_accounts_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_refunds"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+              "paypal.get.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 1.0,
+              "nDCG@5": 0.43067655807339306,
+              "RR@5": 0.25
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources",
+              "fixture.service0.paypal.post.v1_payments_payouts"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "hybrid": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.patch.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_item_payout_item_id",
+              "fixture.service0.paypal.get.v1_catalogs_products_product_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.get.v1_checkout_payment_resources",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.post.v2_checkout_orders_order_id_confirm_payment_source",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service0.paypal.get.v2_invoicing_templates_template_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      }
+    },
+    "500": {
+      "keyword": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+              "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service1.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service2.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service3.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service0.paypal.get.v2_payments_authorizations_authorization_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "vector": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service1.paypal.get.v1_billing_plans",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service3.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_billing_plans"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service2.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service3.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service3.paypal.post.v2_invoicing_generate_next_invoice_number"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service1.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service3.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service4.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service2.paypal.get.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service3.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service1.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service4.paypal.get.v1_payments_payouts_payout_batch_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "hybrid": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service1.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_payments",
+              "fixture.service1.paypal.post.v2_invoicing_generate_next_invoice_number"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+              "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service1.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service2.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service4.paypal.get.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.get.v1_checkout_payment_resources",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      }
+    },
+    "1000": {
+      "keyword": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service0.paypal.get.v3_vault_payment_tokens_payment_token_id",
+              "fixture.service0.paypal.get.v3_vault_setup_tokens_setup_token_id"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_payments_transaction_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id_refunds_transaction_id",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service1.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service2.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service3.paypal.post.v1_customer_supporting_documents_token_upload",
+              "fixture.service4.paypal.post.v1_customer_supporting_documents_token_upload"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service4.paypal.post.v1_customer_disputes_dispute_id_send_message"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_send_message"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "vector": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service8.paypal.get.v1_billing_plans",
+              "fixture.service1.paypal.get.v1_billing_plans",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service6.paypal.get.v1_billing_plans"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service2.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service4.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service3.paypal.post.v2_invoicing_invoices_invoice_id_remind"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service1.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service3.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service6.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service4.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service7.paypal.get.v1_billing_plans_billing_plan_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service3.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service1.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service7.paypal.get.v1_payments_payouts_payout_batch_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service7.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service6.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      },
+      "hybrid": {
+        "means": {
+          "R@1": 0.3333333333333333,
+          "R@5": 0.3333333333333333,
+          "RR@5": 0.3333333333333333,
+          "nDCG@5": 0.3333333333333333
+        },
+        "queries": {
+          "Browse my merchant billing records one page at a time": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "paypal.get.v2_invoicing_invoices",
+              "fixture.service0.paypal.delete.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service8.paypal.get.v1_billing_plans",
+              "fixture.service0.paypal.get.v1_checkout_payment_resources_payment_resource_id",
+              "fixture.service1.paypal.get.v1_billing_plans"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          },
+          "Pull up the invoice register": {
+            "target": "paypal.get.v2_invoicing_invoices",
+            "top5": [
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_remind",
+              "fixture.service0.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service1.paypal.post.v2_invoicing_generate_next_invoice_number",
+              "fixture.service1.paypal.post.v2_invoicing_invoices_invoice_id_payments"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Has invoice INV-DEMO-001 been paid yet?": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.put.v2_invoicing_invoices_invoice_id",
+              "fixture.service0.paypal.post.v2_invoicing_invoices_invoice_id_cancel",
+              "fixture.service1.paypal.delete.v2_invoicing_invoices_invoice_id",
+              "fixture.service1.paypal.put.v2_invoicing_invoices_invoice_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Fetch the details for billing document INV-DEMO-001": {
+            "target": "paypal.get.v2_invoicing_invoices_invoice_id",
+            "top5": [
+              "fixture.service0.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service1.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service3.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service2.paypal.get.v1_billing_plans_billing_plan_id",
+              "fixture.service0.paypal.get.v1_billing_subscriptions_subscription_id"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Read the engineering guide about payment timeouts": {
+            "target": "knowledge.search",
+            "top5": [
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service0.paypal.get.v1_payments_payouts_payout_batch_id",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_send_message",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_send_message"
+            ],
+            "metrics": {
+              "R@1": 0.0,
+              "R@5": 0.0,
+              "nDCG@5": 0.0,
+              "RR@5": 0.0
+            }
+          },
+          "Find supporting documentation about the project architecture": {
+            "target": "knowledge.search",
+            "top5": [
+              "knowledge.search",
+              "fixture.service0.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service2.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service3.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info",
+              "fixture.service1.paypal.post.v1_customer_disputes_dispute_id_provide_supporting_info"
+            ],
+            "metrics": {
+              "R@1": 1.0,
+              "R@5": 1.0,
+              "nDCG@5": 1.0,
+              "RR@5": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "regressions": []
+}
