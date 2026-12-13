@@ -55,23 +55,32 @@ def suggest(operations, model=None, limit=25, batch_size=8):
             reply = model.decide(INSTRUCTIONS, {"operations": [
                 {"name": op["name"], "method": op.get("method"), "path": op.get("path"),
                  "source": (op.get("sources") or [{}])[0].get("location")} for op in chunk]})
+            items = reply.get("suggestions") if isinstance(reply, dict) else None
+            if not isinstance(items, list):
+                raise ValueError("Expected a suggestions array.")
         except Exception as error:  # keep ingestion usable when generation is unavailable
             warnings.append(f"Enrichment batch {start // batch_size + 1} failed: {type(error).__name__}")
             break
         names = {op["name"] for op in chunk}
-        for item in reply.get("suggestions", []):
-            if not isinstance(item, dict) or item.get("name") not in names:
+        for item in items:
+            if not isinstance(item, dict) or not isinstance(item.get("name"), str) or item["name"] not in names:
                 continue
-            description = _clean(item.get("description") or "")
+            description = item.get("description")
+            description = _clean(description) if isinstance(description, str) else ""
             if not description:
                 continue
             suggestions[item["name"]] = {
                 "description": description,
-                "tags": [_clean(tag, 40).lower() for tag in item.get("tags", []) if str(tag).strip()][:5],
-                "input_fields": [_clean(field, 60) for field in item.get("input_fields", [])
-                                 if str(field).strip()][:10],
+                "tags": [tag.lower() for tag in clean_strings(item.get("tags"), 40, 5)],
+                "input_fields": clean_strings(item.get("input_fields"), 60, 10),
             }
     for operation in operations:
         if operation["name"] in suggestions:
             operation["suggested"] = suggestions[operation["name"]]
     return suggestions, warnings
+
+
+def clean_strings(values, length, limit):
+    if not isinstance(values, list):
+        return []
+    return [_clean(value, length) for value in values if isinstance(value, str) and value.strip()][:limit]

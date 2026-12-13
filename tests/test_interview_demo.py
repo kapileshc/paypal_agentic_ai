@@ -18,6 +18,28 @@ class InterviewDemoTests(unittest.TestCase):
             self.assertIn("Saved example: HTTP",reply["message"])
             self.assertNotIn("unrecorded",reply["message"])
 
+    def test_rehearsal_uses_enrichment_and_handles_missing_response_example(self):
+        operation = {"name": "paypal.get.customers", "method": "GET", "path": "/customers",
+                     "path_parameters": [], "sources": [{"location": ["Customers", "List"],
+                                                        "query_parameters": []}],
+                     "suggested": {"description": "Browse active buyer profiles"}}
+        shapes = {operation["name"]: {"status": "unrecorded", "fields": []}}
+        with patch("paypal_agent.catalog.catalog_replay.Path.read_bytes", return_value=json.dumps(shapes).encode()):
+            tool, = bindings([operation])
+        self.assertIn("Browse active buyer profiles", tool.tool.description)
+        result = tool.handle({}, "Show buyer profiles", {})
+        self.assertIn("No saved response example", result["message"])
+        self.assertIn("no provider call", result["source"])
+
+    def test_rehearsal_recovers_one_explicit_path_id(self):
+        operations = json.loads(Path("catalog/paypal_tools.json").read_bytes())["operations"]
+        operation = next(op for op in operations if op["path"] == "/v2/payments/captures/:capture_id/refund")
+        tool, = bindings([operation])
+        result = tool.handle({}, "Which call refunds captured payment CAP-DEMO?", {})
+        self.assertIn("/captures/CAP-DEMO/refund", result["message"])
+        ambiguous = tool.handle({}, "Should I refund CAP-DEMO or CAP-OTHER?", {})
+        self.assertIn("Path inputs still needed: capture_id", ambiguous["message"])
+
     def test_disputes_and_cross_family_details(self):
         demo={b.tool.name:b for b in merchant_capabilities("demo")}
         disputes=demo["paypal.get.v1_customer_disputes"]
@@ -26,6 +48,8 @@ class InterviewDemoTests(unittest.TestCase):
         detail=demo["paypal.get.v1_customer_disputes_dispute_id"].handle({"dispute_id":rec["dispute_id"]},"",{})
         self.assertIn("reason",detail["records"][0])
         self.assertEqual(disputes.handle({"buyer_reference":"user_other"},"Disputes for user_other?",{})["records"],[])
+        self.assertEqual(disputes.handle({},"Disputes for user_other?",{})["records"],[])
+        self.assertIn("Disputes for user_123", disputes.handle({},"Disputes for user_123?",{})["message"])
         live={b.tool.name:b for b in merchant_capabilities("sandbox")}
         self.assertEqual(live[disputes.tool.name].handle({"buyer_reference":"user_123"},"user_123",{})["status"],"needs_clarification")
 

@@ -8,14 +8,20 @@ from paypal_agent.adapters.invoice_contracts import BASE_NAME, discovery_registr
 
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPORTED_COLLECTION = ROOT / "PayPal APIs.postman_collection.json"
 
 
 class ImportTests(unittest.TestCase):
+    @unittest.skipUnless(EXPORTED_COLLECTION.is_file(), "Optional original Postman export is local only")
     def test_supplied_collection_matches_catalog(self):
-        data = json.loads((ROOT / "PayPal APIs.postman_collection.json").read_bytes())
+        data = json.loads(EXPORTED_COLLECTION.read_bytes())
         catalog, report = import_collection(data)
         saved = json.loads((ROOT / "catalog/paypal_tools.json").read_bytes())
         self.assertEqual(catalog, saved["operations"])
+
+    def test_shipped_catalog_coverage_and_permissions(self):
+        catalog = json.loads((ROOT / "catalog/paypal_tools.json").read_bytes())["operations"]
+        report = json.loads((ROOT / "catalog/import_report.json").read_bytes())
         self.assertEqual(report["request_entries"], 116)
         self.assertEqual(len(catalog), 114)
         self.assertEqual({op["name"] for op in catalog if op["executable"]},

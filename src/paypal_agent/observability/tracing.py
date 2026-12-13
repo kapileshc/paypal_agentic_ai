@@ -82,6 +82,8 @@ def summarize_node(name, output):
     detail = {"node": name}
     if "eligible" in output:
         detail["eligible"] = output["eligible"]
+    if "retrieved" in output:
+        detail["retrieved"] = output["retrieved"]
     if output.get("choices"):
         detail["candidates"] = list(output["choices"])
     if output.get("route"):

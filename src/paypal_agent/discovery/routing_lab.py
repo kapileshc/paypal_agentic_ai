@@ -102,21 +102,27 @@ class RoutingLab:
                 "domains": [key[1] for key in domains], "flat": flat, "scoped": scoped, "hierarchy": hierarchy}
 
 
+def compare_request(data, *, model=None):
+    size = data.get("size", 114)
+    if type(size) is not int or size not in SIZES:
+        raise ValueError("Unsupported catalog size")
+    ops = json.loads(Path("catalog/paypal_tools.json").read_bytes())["operations"]
+    if not ops:
+        raise ValueError("Apply a catalog with at least one operation before comparing routes.")
+    lab = RoutingLab(make_catalog(ops, size), model or Models())
+    return lab.compare(data["question"], data.get("service", "paypal"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
     os.environ["HF_HUB_OFFLINE"] = "1"
     model = Models()
-    ops = json.loads(Path("catalog/paypal_tools.json").read_bytes())["operations"]
     if not args.benchmark:
-        data = json.load(sys.stdin)
-        size = data.get("size", 114)
-        if size not in SIZES:
-            raise ValueError("Unsupported catalog size")
-        lab = RoutingLab(make_catalog(ops, size), model)
-        print(json.dumps(lab.compare(data["question"], data.get("service", "paypal"))))
+        print(json.dumps(compare_request(json.load(sys.stdin), model=model)))
         return
+    ops = json.loads(Path("catalog/paypal_tools.json").read_bytes())["operations"]
     report = []
     for size in SIZES:
         records = make_catalog(ops, size)

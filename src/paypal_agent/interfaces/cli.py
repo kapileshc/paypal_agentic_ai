@@ -14,11 +14,12 @@ from paypal_agent.catalog.registry import terms
 from paypal_agent.orchestration.workflow import run
 from paypal_agent.adapters import invoice_send
 from paypal_agent.adapters.sandbox_auth import sandbox_token
+from paypal_agent.ai.knowledge import SOURCES
 
 
 def passage_search(query):
     hits = []
-    for path in (Path("README.md"), Path("Datazetic_PayPal_Agentic_AI_Phase_Wise_Architecture.md")):
+    for path in SOURCES:
         section = path.stem
         for line_no, raw in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
             line = raw.strip()

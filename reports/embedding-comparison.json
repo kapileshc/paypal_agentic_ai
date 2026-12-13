@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T09:39:51.821573+00:00",
+  "updated_at": "2026-12-12T13:41:07.416047+00:00",
   "documents": 114,
   "queries": 65,
   "generated": 0,
@@ -10,7 +10,7 @@
       "provider": "local",
       "model": "BAAI/bge-m3",
       "dimensions": 1024,
-      "embed_ms": 64342,
+      "embed_ms": 58905,
       "dense": {
         "n": 64,
         "recall@1": 0.828125,
@@ -31,19 +31,67 @@
       "key": "qwen3-8b",
       "provider": "openrouter",
       "model": "qwen/qwen3-embedding-8b",
-      "skipped": "OPENROUTER_API_KEY is not set"
+      "dimensions": 4096,
+      "embed_ms": 41533,
+      "dense": {
+        "n": 65,
+        "recall@1": 0.5846153846153846,
+        "recall@5": 0.9384615384615385,
+        "recall@10": 0.9846153846153847,
+        "mrr@10": 0.7374725274725275
+      },
+      "hybrid": {
+        "n": 65,
+        "recall@1": 0.8,
+        "recall@5": 0.9846153846153847,
+        "recall@10": 0.9846153846153847,
+        "mrr@10": 0.8820512820512821
+      },
+      "queries": 65
     },
     {
       "key": "voyage-4-large",
       "provider": "openrouter",
       "model": "mongodb/voyage-4-large",
-      "skipped": "OPENROUTER_API_KEY is not set"
+      "dimensions": 1024,
+      "embed_ms": 16443,
+      "dense": {
+        "n": 65,
+        "recall@1": 0.9230769230769231,
+        "recall@5": 0.9692307692307692,
+        "recall@10": 1.0,
+        "mrr@10": 0.9512820512820513
+      },
+      "hybrid": {
+        "n": 65,
+        "recall@1": 0.8769230769230769,
+        "recall@5": 0.9846153846153847,
+        "recall@10": 1.0,
+        "mrr@10": 0.9216666666666666
+      },
+      "queries": 65
     },
     {
       "key": "voyage-4",
       "provider": "openrouter",
       "model": "mongodb/voyage-4",
-      "skipped": "OPENROUTER_API_KEY is not set"
+      "dimensions": 1024,
+      "embed_ms": 17190,
+      "dense": {
+        "n": 65,
+        "recall@1": 0.9384615384615385,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.9666666666666667
+      },
+      "hybrid": {
+        "n": 65,
+        "recall@1": 0.9076923076923077,
+        "recall@5": 0.9846153846153847,
+        "recall@10": 1.0,
+        "mrr@10": 0.9457875457875458
+      },
+      "queries": 65
     },
     {
       "key": "voyage-4-large-direct",

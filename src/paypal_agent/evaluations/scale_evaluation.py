@@ -46,7 +46,7 @@ def main():
                           directory=".local/benchmark-tool-index")
         rows = []
         for question, target in CASES:
-            rankings = index.rankings(question)
+            rankings = index.rankings(question, limit=5)
             row = {"query": question, "target": target, "rankings": rankings}
             if args.live:
                 choices = shortlist(rankings["hybrid"], descriptions)

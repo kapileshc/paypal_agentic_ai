@@ -63,3 +63,21 @@ class RetrievalLoopTests(unittest.TestCase):
         for ranking in index.rankings("invoice").values():
             self.assertEqual(ranking, ["invoice.list"])
         self.assertEqual(shortlist(["large", "small"], {"large": "x"*100, "small": 1}, 20), {"small": 1})
+
+    def test_graph_retrieves_ten_and_bounds_planner_context(self):
+        from paypal_agent.orchestration.model_workflow import Capability
+
+        extensions = [
+            Capability(Tool(f"lookup.{number}", "Lookup " + "record " * 105, frozenset({READ_SCOPE})),
+                       {"type": "object"}, Mock())
+            for number in range(12)
+        ]
+        with patch("paypal_agent.orchestration.model_workflow.ToolIndex",
+                   side_effect=lambda *args: ToolIndex(*args, directory=self.directory)):
+            graph = build_graph(self.model, [], Fixtures(), scopes={READ_SCOPE}, extensions=extensions)
+            state = graph.invoke({"question": "Lookup record"}, interrupt_before=["plan"])
+        self.assertEqual(len(state["retrieved"]), 10)
+        self.assertLess(len(state["choices"]), len(state["retrieved"]))
+        self.assertEqual(list(state["choices"]), state["retrieved"][:len(state["choices"])])
+        self.assertLessEqual(len(json.dumps(state["choices"]).encode()), 4096)
+        self.model.decide.assert_not_called()

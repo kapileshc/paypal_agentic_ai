@@ -53,15 +53,16 @@ def describe(state):
             f"Workflow: {status}.") + (" Reply “check status” for a readback." if state.get("invoice_id") and status != "completed" else "")
 
 
-def turn(db, data):
+def turn(db, data, *, planner=None):
     from paypal_agent.observability import tracing
+    planner = planner or plan_turn
     if not data.get("requestId"):
-        return _turn(db, data)
+        return _turn(db, data, planner)
     started_at = datetime.now(timezone.utc).isoformat()
     fields = {"interface":"chat", "request_id":data["requestId"]} if re.fullmatch(r"[a-f0-9]{32}", str(data["requestId"])) else {"interface":"chat"}
     with tracing.recording() as events:
         try:
-            reply = _turn(db, data)
+            reply = _turn(db, data, planner)
             fields["outcome"] = reply.get("status")
         except Exception as exc:
             fields.update(outcome="error", error=type(exc).__name__)
@@ -73,7 +74,7 @@ def turn(db, data):
     return reply
 
 
-def _turn(db, data):
+def _turn(db, data, planner):
     question = data["question"].strip()
     mode = data.get("mode", "demo")
     if mode not in ("demo", "sandbox", "replay"):
@@ -92,7 +93,7 @@ def _turn(db, data):
                 state.update(status="cancelled")
                 invoice_send.save(db, state)
                 return {"message": "Request cancelled.", "status": "cancelled"}
-            reply = plan_turn(db, state["question"] + "\nUser clarification: " + question, state["chat_mode"])
+            reply = planner(db, state["question"] + "\nUser clarification: " + question, state["chat_mode"])
             state.update(status="completed")
             invoice_send.save(db, state)
             return reply
@@ -142,30 +143,33 @@ def _turn(db, data):
         except ValueError as error:
             message = f"{error} {describe(state)}"
     else:
-        return plan_turn(db, question, mode)
+        return planner(db, question, mode)
     return {**chat_reply(state), "message": message}
 
 
-def plan_turn(db, question, mode):
+def plan_turn(db, question, mode, *, model=None):
     from dotenv import load_dotenv
     from paypal_agent.adapters.invoices import Fixtures, Sandbox
     from paypal_agent.observability import tracing
     from paypal_agent.orchestration.chat_capabilities import CHAT_SCOPES, chat_capabilities
     from paypal_agent.orchestration.model_workflow import Models, build_graph
 
-    load_dotenv(Path(".env"), override=False)
+    if model is None:
+        load_dotenv(Path(".env"), override=False)
+        model = Models()
     operations = json.loads(Path("catalog/paypal_tools.json").read_bytes())["operations"]
     adapter = Sandbox(sandbox_token) if mode == "sandbox" else Fixtures()
     if mode == "replay":
         from paypal_agent.catalog.catalog_replay import bindings
-        graph = build_graph(Models(), [], None, scopes=frozenset({"replay:read"}), extensions=bindings(operations))
+        graph = build_graph(model, [], None, scopes=frozenset({"replay:read"}), extensions=bindings(operations))
     else:
-        graph = build_graph(Models(), operations, adapter, scopes=CHAT_SCOPES, extensions=chat_capabilities(db, mode))
+        graph = build_graph(model, operations, adapter, scopes=CHAT_SCOPES, extensions=chat_capabilities(db, mode))
     final, trace_entries, trace_path = tracing.run_traced(
         graph, {"question": question}, run_name="chat",
         metadata={"interface": "chat", "mode": mode})
     result = final["result"]
     trace = {"planner": "Groq", "tool": result.get("selected"), "candidates": list(final["choices"]),
+             "retrieved": final.get("retrieved", []),
              "routingSteps": final.get("routing_steps", []), "steps": trace_entries,
              "traceId": Path(trace_path).stem if trace_path else None, "tracePath": trace_path}
     if "conversation" in result:
@@ -216,18 +220,21 @@ def get_writer(mode):
     return invoice_send.InvoiceWriter(sandbox_token())
 
 
+def handle_request(data, *, planner=None, path=Path(".local/chat.sqlite3")):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(path, timeout=30)) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS requests (id TEXT PRIMARY KEY, summary TEXT NOT NULL)")
+        return turn(db, data, planner=planner)
+
+
 def main():
     from dotenv import load_dotenv
     load_dotenv(Path(".env"), override=False)
-    path = Path(".local/chat.sqlite3")
-    path.parent.mkdir(exist_ok=True)
-    with closing(sqlite3.connect(path, timeout=30)) as db, db:
-        db.execute("CREATE TABLE IF NOT EXISTS requests (id TEXT PRIMARY KEY, summary TEXT NOT NULL)")
-        try:
-            result = turn(db, json.load(sys.stdin))
-        except ValueError as error:
-            result = {"error": str(error)}
-        print(json.dumps(result))
+    try:
+        result = handle_request(json.load(sys.stdin))
+    except ValueError as error:
+        result = {"error": str(error)}
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

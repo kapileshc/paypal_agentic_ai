@@ -15,6 +15,68 @@ function Names({label, items}) {
     <ul className="ingest-list">{items.slice(0, 50).map(name => <li key={name}><code>{name}</code></li>)}</ul></details>
 }
 
+function encodeDocument(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result.split(',')[1])
+    reader.onerror = () => reject(Error('Could not read the selected document.'))
+    reader.readAsDataURL(file)
+  })
+}
+
+function KnowledgeBase() {
+  const [file, setFile] = useState(null)
+  const [documents, setDocuments] = useState([])
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    call('knowledge_list').then(result => setDocuments(result.documents))
+      .catch(failure => setError(failure.message))
+  }, [])
+
+  async function upload(event) {
+    event.preventDefault()
+    if (!file || busy) return
+    if (file.size > 10 * 1024 * 1024) {
+      setError('Document uploads must be 10 MiB or smaller.')
+      return
+    }
+    setBusy(true)
+    setNotice('')
+    setError('')
+    try {
+      const content = await encodeDocument(file)
+      const result = await call('knowledge_upload', {filename: file.name, content})
+      setNotice(result.alreadySaved
+        ? `${result.filename} is already in the knowledge base.`
+        : `${result.filename} saved with ${result.passages} searchable passages. The first documentation question builds the updated index.`)
+      const next = await call('knowledge_list')
+      setDocuments(next.documents)
+    } catch (failure) {
+      setError(failure.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return <section className="output">
+    <div className="outhead"><div className="sect"><Upload size={19}/><h2>Knowledge base</h2></div></div>
+    <p className="source">Add a guide for cited documentation answers in Chat. Markdown, UTF-8 text, and text-based PDFs up to 10 MiB.</p>
+    <form className="ingest-form" onSubmit={upload}>
+      <label htmlFor="knowledge-file">Document file</label>
+      <input id="knowledge-file" type="file" accept=".md,.txt,.pdf" disabled={busy}
+        onChange={event => {setFile(event.target.files?.[0] || null); setError(''); setNotice('')}}/>
+      <button className="primary" disabled={!file || busy}>{busy ? 'Saving…' : 'Add document'} <Upload size={16}/></button>
+    </form>
+    {error && <p className="error" role="alert">{error}</p>}
+    {notice && <p className="ingest-ok" role="status">{notice}</p>}
+    {documents.length > 0 && <ul className="ingest-list">{documents.map(document =>
+      <li key={document.id}>{document.filename} <small className="source">· {document.passages} passages</small></li>)}</ul>}
+  </section>
+}
+
 export default function Ingest() {
   const [file, setFile] = useState(null)
   const [collection, setCollection] = useState(null)
@@ -99,7 +161,7 @@ export default function Ingest() {
           <label htmlFor="collection">Collection file (.json)</label>
           <input id="collection" type="file" accept="application/json,.json" disabled={Boolean(busy)} onChange={choose}/>
           <label className="ingest-check"><input type="checkbox" checked={enrich} disabled={Boolean(busy)}
-            onChange={event => setEnrich(event.target.checked)}/> Suggest descriptions and tags with Groq (review only)</label>
+            onChange={event => setEnrich(event.target.checked)}/> Suggest descriptions and tags with an LLM (review only)</label>
           <button className="primary" disabled={!collection || Boolean(busy)} onClick={analyze}>
             {busy === 'analyze' ? 'Analyzing…' : 'Analyze collection'} <FileJson size={16}/></button>
         </div>
@@ -130,7 +192,7 @@ export default function Ingest() {
     {analysis && <section className="output">
       <div className="outhead"><div className="sect"><Sparkles size={19}/><h2>Collection analyzed</h2></div>
         <span className="badge">token {analysis.token}</span></div>
-      <p className="request">{analysis.filename || 'collection.json'} · {analysis.responseShapes} response shapes{analysis.enrichmentModel ? ` · enrich: ${analysis.enrichmentModel}` : ''}</p>
+      <p className="request">{analysis.filename || 'collection.json'} · {analysis.responseShapes} response shapes{analysis.enrichmentProvider ? ` · enrichment: ${[analysis.enrichmentProvider, analysis.enrichmentModel].filter(Boolean).join(' / ')}` : ''}</p>
       <div className="ingest-grid">
         {[['Request entries', report.request_entries], ['Unique operations', report.unique_method_paths],
           ['Executable', report.executable], ['Pending review', report.pending_review],
@@ -173,5 +235,6 @@ export default function Ingest() {
       </dl>
       <p className="source">Indexed from {index.source}. Metadata stored per vector: method, path, review status, executable, family and tags.</p>
     </section>}
+    <KnowledgeBase/>
   </>
 }

@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from paypal_agent.orchestration.model_workflow import Capability
+from paypal_agent.catalog.enrichment import description_for
 from paypal_agent.catalog.registry import Tool
 
 
@@ -18,9 +19,14 @@ def bindings(catalog):
         def replay(args, question, available):
             path = op["path"]
             missing = []
+            mentioned = set(re.findall(r"[\w-]+", question))
+            if len(identifiers) == 1 and not args.get(identifiers[0]):
+                explicit_ids = set(re.findall(r"\b[A-Z0-9]+(?:-[A-Z0-9]+)+\b", question))
+                if len(explicit_ids) == 1:
+                    args = {identifiers[0]: explicit_ids.pop()}
             for key in identifiers:
                 value = args.get(key)
-                if value and value in re.findall(r"[\w-]+",question):
+                if value and value in mentioned:
                     path = path.replace(":"+key,value).replace("{{"+key+"}}",value)
                 else:
                     missing.append(key)
@@ -32,10 +38,14 @@ def bindings(catalog):
                 lines.append("Query fields in the collection: " + ", ".join(query))
             if example.get("body_fields"):
                 lines.append("Example body fields: " + ", ".join(example["body_fields"]))
-            fields = ", ".join(example["fields"]) or "(empty or non-object body)"
-            lines.append(f"Saved example: HTTP {example['status']}. Response fields: {fields}.")
+            if example["status"] == "unrecorded":
+                lines.append("No saved response example is available.")
+            else:
+                fields = ", ".join(example["fields"]) or "(empty or non-object body)"
+                lines.append(f"Saved example: HTTP {example['status']}. Response fields: {fields}.")
             return {"status":"completed", "source":"Postman rehearsal (no provider call)", "message":"\n".join(lines)}
-        return Capability(Tool("replay."+op["name"],source[-1]+" ("+source[0]+")",
+        label = f"{source[-1]} ({source[0]}). {description_for(op)}"
+        return Capability(Tool("replay."+op["name"], label,
                                frozenset({"replay:read"})),
                           schema,replay,finish_turn=True)
     return [bind(op) for op in catalog]

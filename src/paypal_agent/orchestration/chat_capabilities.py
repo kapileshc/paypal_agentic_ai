@@ -16,6 +16,7 @@ def chat_capabilities(db, mode):
     def prepare(args, question, available):
         values = {}
         for key, value in args.items():
+            value = str(value)
             # Only prefill literal details in the user's request. Missing fields are collected in chat.
             if re.search(r"(?<!\w)" + re.escape(value) + r"(?!\w)", question, re.I):
                 values[key] = value
@@ -44,12 +45,15 @@ def chat_capabilities(db, mode):
             message = "\n".join(f"{t.name} - {t.description}" for t in matches[:20]) or "No matching available tools."
         return {"status": "completed", "source": "Local system search", "message": message}
 
+    invoice_fields = {field: {"type": "string", "minLength": 1, "maxLength": 254}
+                      for field in invoice_send.FIELDS}
+    invoice_fields["amount"]["type"] = ["string", "number"]
     return [
         *merchant_capabilities(mode),
         Capability(Tool("invoice.prepare", "Prepare a new invoice to bill or charge a customer, collect details and request approval.",
                         frozenset({"invoice:prepare"})),
-                   {"type": "object", "properties": {field: {"type": "string", "minLength": 1, "maxLength": 254}
-                    for field in invoice_send.FIELDS}, "additionalProperties": False}, prepare, finish_turn=True),
+                   {"type": "object", "properties": invoice_fields, "additionalProperties": False},
+                   prepare, finish_turn=True),
         Capability(Tool("system.search", "Find available tools or check the last request status in local history.",
                         frozenset({"system:read"})),
                    {"type": "object", "properties": {"target": {"enum": ["capabilities", "history"]},

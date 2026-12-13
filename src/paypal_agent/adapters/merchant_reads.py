@@ -96,6 +96,13 @@ def merchant_capabilities(mode):
             identifier = args.get(param)
             buyer = args.get("buyer_reference")
             transaction = args.get("transaction_id")
+            if dispute_list and not buyer and not transaction:
+                references = set(re.findall(r"\buser[_-][A-Za-z0-9_-]+\b", question, re.IGNORECASE))
+                if len(references) == 1:
+                    buyer = references.pop()
+                elif references:
+                    return {"status": "needs_clarification", "source": source,
+                            "message": "Which buyer reference should I check?"}
             if dispute_list and any(str(v).casefold() not in question.casefold() for v in args.values()):
                 return {"status":"needs_clarification","source":source,"message":"Which buyer or PayPal transaction ID should I check?"}
             if dispute_list and mode == "sandbox" and buyer and not transaction:

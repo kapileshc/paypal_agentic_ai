@@ -16,10 +16,10 @@ class ToolIndex:
         signature = json.dumps([model.embedding_model, model.dimensions, records])
         self.collection = "tools_" + sha256(signature.encode()).hexdigest()[:24]
 
-    def rankings(self, query, limit=5):
+    def rankings(self, query, limit=10):
         if not query.strip() or not self.tools:
             return {"keyword": [], "vector": [], "hybrid": []}
-        depth = min(20, len(self.tools))
+        depth = min(max(20, limit), len(self.tools))
         lexical = [t.name for t in rank(query, self.tools.values(), depth)]
         with store_for(self.directory, self.collection) as store:
             if store.count() != len(self.tools):

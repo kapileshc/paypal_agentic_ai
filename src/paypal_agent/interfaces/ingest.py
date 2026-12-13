@@ -15,7 +15,9 @@ from uuid import uuid4
 
 from dotenv import load_dotenv
 
+from paypal_agent.ai import knowledge_uploads
 from paypal_agent.catalog import indexer
+from paypal_agent.ai.openrouter import OpenRouter
 from paypal_agent.catalog.enrichment import suggest
 from paypal_agent.catalog.ingestion import import_collection, response_shapes
 from paypal_agent.discovery.vector_store import BACKENDS, active_backend, set_backend
@@ -52,6 +54,15 @@ def diff(old, new):
             "counts": {"added": len(added), "removed": len(removed), "changed": len(changed)}}
 
 
+def enrichment_settings():
+    provider = os.getenv("INGEST_ENRICHMENT_PROVIDER", "groq").strip().lower()
+    if provider == "groq":
+        return provider, os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), ("GROQ_API_KEY",)
+    if provider == "openrouter":
+        return provider, os.getenv("OPENROUTER_INGEST_MODEL"), ("OPENROUTER_API_KEY", "OPENROUTER_INGEST_MODEL")
+    raise ValueError("INGEST_ENRICHMENT_PROVIDER must be groq or openrouter.")
+
+
 def analyze(payload):
     collection = payload.get("collection")
     if isinstance(collection, str):
@@ -65,11 +76,15 @@ def analyze(payload):
     shapes = response_shapes(collection["item"])
     warnings = []
     suggestions = {}
+    provider = model_name = None
     if payload.get("enrich"):
-        if os.getenv("GROQ_API_KEY"):
-            suggestions, warnings = suggest(operations, limit=int(payload.get("limit", 25)))
+        provider, model_name, required = enrichment_settings()
+        missing = [name for name in required if not os.getenv(name, "").strip()]
+        if not missing:
+            model = OpenRouter(os.environ["OPENROUTER_API_KEY"], model_name) if provider == "openrouter" else None
+            suggestions, warnings = suggest(operations, model=model, limit=int(payload.get("limit", 25)))
         else:
-            warnings.append("GROQ_API_KEY is not set; skipped LLM suggestions.")
+            warnings.append(f"Set {', '.join(missing)} to enable {provider} enrichment. Analysis continued.")
     token = uuid4().hex[:16]
     source_sha256 = __import__("hashlib").sha256(raw).hexdigest()
     output = STAGING / token
@@ -78,7 +93,8 @@ def analyze(payload):
         "paypal_tools.json": {"source_sha256": source_sha256, "operations": operations},
         "import_report.json": {"source_sha256": source_sha256, **report},
         "response_shapes.json": shapes,
-        "enrichment.json": {"source_sha256": source_sha256, "suggestions": suggestions},
+        "enrichment.json": {"source_sha256": source_sha256, "provider": provider,
+                            "model": model_name, "suggestions": suggestions},
     }
     for filename, value in payloads.items():
         (output / filename).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
@@ -93,7 +109,7 @@ def analyze(payload):
         "token": token, "outputDir": str(output), "filename": payload.get("filename"),
         "report": report, "counts": counts(operations), "diff": changes,
         "suggestions": [{"name": name, **value} for name, value in suggestions.items()],
-        "enrichmentModel": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b") if payload.get("enrich") else None,
+        "enrichmentProvider": provider, "enrichmentModel": model_name,
         "warnings": warnings, "responseShapes": len(shapes),
     }
 
@@ -119,7 +135,7 @@ def apply(payload):
             "counts": counts(operations)}
 
 
-def build_index(payload):
+def build_index(payload, *, model=None):
     token = str(payload.get("token", "") or "")
     backend = payload.get("backend") or active_backend()
     if payload.get("backend"):
@@ -133,7 +149,7 @@ def build_index(payload):
         raise ValueError("No catalog found; analyze and apply a collection first")
     from paypal_agent.ai.models import Models
     operations = load_operations(source)
-    result = indexer.build(operations, Models(), directory=payload.get("directory", indexer.DEFAULT_DIRECTORY),
+    result = indexer.build(operations, model or Models(), directory=payload.get("directory", indexer.DEFAULT_DIRECTORY),
                            backend=backend)
     return {"indexed": True, "source": str(source), **result}
 
@@ -152,16 +168,22 @@ def switch_backend(payload):
     return status({"backend": backend})
 
 
+def handle_request(payload, *, model=None):
+    action = payload.get("action", "status")
+    handlers = {"analyze": analyze, "apply": apply, "index": lambda data: build_index(data, model=model),
+                "status": status, "switch": switch_backend,
+                "knowledge_list": lambda _: {"documents": knowledge_uploads.list_documents()},
+                "knowledge_upload": knowledge_uploads.upload}
+    if not isinstance(action, str) or action not in handlers:
+        raise ValueError("Unknown ingestion action.")
+    return handlers[action](payload)
+
+
 def main():
     load_dotenv(Path(".env"), override=False)
     try:
         payload = json.loads(sys.stdin.read() or "{}")
-        action = payload.get("action", "status")
-        handlers = {"analyze": analyze, "apply": apply, "index": build_index,
-                    "status": status, "switch": switch_backend}
-        if action not in handlers:
-            raise ValueError(f"Unknown action: {action}")
-        result = handlers[action](payload)
+        result = handle_request(payload)
     except Exception as error:
         print(json.dumps({"error": str(error), "error_type": type(error).__name__}))
         return

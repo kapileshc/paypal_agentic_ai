@@ -4,7 +4,14 @@ import {ArrowUpRight, MessageSquare} from 'lucide-react'
 const empty = {messages: [], context: null, mode: 'demo'}
 const storageKey = 'relay.invoice-chat.v1'
 function restore() {
-  try { return JSON.parse(sessionStorage.getItem(storageKey)) || empty }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (!saved) return empty
+    if (saved.mode !== 'demo' && saved.mode !== 'sandbox') {
+      return {...saved, mode:'demo', context:null}
+    }
+    return saved
+  }
   catch { return empty }
 }
 
@@ -31,7 +38,7 @@ export default function Chat() {
       const result = await response.json()
       if (!response.ok || result.error) throw Error(result.error || 'Could not complete the turn.')
       setChat(previous => ({...previous, context:result, messages:[...previous.messages,
-        {role:'You', text:text.trim()}, {role:'Relay', text:result.message, source:[result.planner,result.source].filter(Boolean).join(' · ')}]}))
+        {role:'You', text:text.trim()}, {role:'Assignment', text:result.message, source:[result.planner,result.source].filter(Boolean).join(' · ')}]}))
       setDraft('')
     } catch (failure) { setError(failure.message) }
     finally { setBusy(false) }
@@ -40,14 +47,14 @@ export default function Chat() {
     <div className="outhead"><div className="sect"><MessageSquare size={19}/><h2>Conversation</h2></div>
       <select aria-label="Invoice provider" disabled={busy || Boolean(pending)} value={chat.mode}
         onChange={event=>setChat({...chat, mode:event.target.value})}>
-        <option value="demo">Local simulation</option><option value="sandbox">PayPal sandbox</option><option value="replay">Postman rehearsal ? 114 operations</option>
+        <option value="demo">Local simulation</option><option value="sandbox">PayPal sandbox</option>
       </select></div>
     <div ref={log} role="log" aria-live="polite" className="chat-log">
       {!chat.messages.length && <p>What would you like help with?</p>}
       {chat.messages.map((message,index)=><div className={'bubble '+(message.role==='You'?'mine':'')} key={index}>
-        <b>{message.role}</b><p>{message.text}</p>{message.source && <small>{message.source}</small>}</div>)}
+        <b>{message.role === 'You' ? 'You' : 'Assignment'}</b><p>{message.text}</p>{message.source && <small>{message.source}</small>}</div>)}
     </div>
-    {!chat.messages.length && <div className="modes">{(chat.mode==='replay'?['How would I cancel a subscription?','Which call refunds a captured payment?']:['Show my disputes','What were my sales last month?','Send a $50 invoice']).map(text=>
+    {!chat.messages.length && <div className="modes">{['Show my disputes','What were my sales last month?','Send a $50 invoice'].map(text=>
       <button key={text} disabled={busy} onClick={()=>send(text)}>{text}</button>)}</div>}
     {error && <p className="error" role="alert">{error}</p>}
     <form onSubmit={event=>{event.preventDefault();send(draft)}}>
@@ -65,7 +72,9 @@ export default function Chat() {
           trace:last.traceId, 'trace file':last.tracePath}).filter(([,value])=>value)
           .map(([key,value])=><React.Fragment key={key}><dt>{key}</dt><dd>{value}</dd></React.Fragment>)}
         </dl>
-        {last.candidates?.length > 0 && <details><summary>Tools considered ({last.candidates.length})</summary>
+        {last.retrieved?.length > 0 && <details><summary>Tools retrieved ({last.retrieved.length})</summary>
+          <ol>{last.retrieved.map(name=><li key={name}><code>{name}</code></li>)}</ol></details>}
+        {last.candidates?.length > 0 && <details><summary>Tools sent to planner ({last.candidates.length})</summary>
           <ul>{last.candidates.map(name=><li key={name}><code>{name}</code></li>)}</ul></details>}
         {last.routingSteps?.length > 1 && <details open><summary>Routing steps</summary><ol>
           {last.routingSteps.map((step,i)=><li key={i}><p>{step.subgoal}</p><code>{step.selected || step.status}</code>

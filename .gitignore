@@ -13,3 +13,5 @@ ui/node_modules/
 *.postman_collection.json
 .deepeval/
 .opencode/
+/docs/
+/output/
