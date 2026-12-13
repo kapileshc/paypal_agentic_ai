@@ -4,12 +4,21 @@ Assignment is an interview demo for selecting and using PayPal APIs from natural
 
 ## Final architecture
 
+| Component | Selected model |
+| --- | --- |
+| Embeddings | **Voyage 4** (`mongodb/voyage-4` via OpenRouter, 1,024 dimensions) |
+| LLM | **GPT-5.4 Nano** (`openai/gpt-5.4-nano` via OpenRouter), selected for the final design |
+
+Voyage 4 is configured in the local app and verified in the retrieval benchmark. The current planner and observer use Groq's `openai/gpt-oss-120b`. Wiring GPT-5.4 Nano into those steps and evaluating it remain implementation work. The earlier OpenRouter planner benchmark used GPT-5 Nano (`openai/gpt-5-nano`).
+
 ```mermaid
 flowchart TD
-    UI[React chat] --> Turn[Python chat handler]
+    UI[React chat] --> API[FastAPI service]
+    API --> Turn[Python chat handler]
     Turn -->|New request| D[Discover authorized tools]
-    D -->|BGE-M3 and keyword ranking| Index[(Qdrant or ChromaDB tool index)]
-    D --> P[Groq selects tool and proposes arguments]
+    D <-->|Voyage 4 and keyword ranking| Index[(Qdrant tool index)]
+    D --> P[Planner selects tool and proposes arguments]
+    P -.-> LLM[GPT-5.4 Nano in the final design]
     P --> V[Python validates choice and arguments]
     V -->|Read| A[PayPal sandbox adapter or fixture]
     V -->|Documentation| K[Retrieve passages and generate cited answer]
@@ -27,8 +36,8 @@ flowchart TD
 ```
 
 - **Orchestration.** LangGraph implements a bounded ReAct-style discover → plan → act → observe loop. State holds the original request, current subgoal, shortlisted schemas, selected tool, observed results and known IDs. Duplicate-action checks and a three-observation limit bound the loop.
-- **Tool retrieval.** Permission filtering precedes dense retrieval and keyword search. Reciprocal rank fusion combines both lists and retrieves up to ten tools. The planner receives the schemas that fit within 4,096 bytes. The chat inspector shows both counts. The historical Routing Lab and scale reports use top-five scoring. A separate document index retrieves passages for cited answers.
-- **Intent and arguments.** Groq uses `openai/gpt-oss-120b` by default and can propose a clarification. Python checks tool eligibility, arguments and record ID provenance before execution. Jev is a candidate for an offline reranking comparison after discovery. Add it only if labeled tests show fewer create-versus-lookup mistakes at acceptable latency.
+- **Tool retrieval.** Permission filtering precedes Voyage 4 vector search and keyword ranking. Reciprocal rank fusion combines both lists and retrieves up to ten tools. The planner receives the schemas that fit within 4,096 bytes. The chat inspector shows both counts. A separate document index retrieves passages for cited answers.
+- **Intent and arguments.** The planner proposes a tool and arguments or asks for clarification. Python checks tool eligibility, arguments and record ID provenance before execution. The observer decides whether the user requested another step.
 - **Invoice workflow.** SQLite persists the draft, approval and provider identifiers across turns. An edit invalidates the previous approval. The workflow creates and sends the invoice after confirmation and checks PayPal for `SENT`. Fixture and sandbox results are identified in the UI.
 - **Storage and tracing.** Use Qdrant for the hosted vector index. Local installs can select embedded Qdrant, with ChromaDB as the default in a fresh checkout. JSONL traces and the UI show candidates, tool selection, timings and outcomes. Optional exporters support LangSmith and a local Langfuse instance.
 
@@ -38,7 +47,7 @@ flowchart TD
 
 **Resume bullets**
 
-- Built a React and Python chat agent that scopes PayPal tools by permission and combines BGE-M3 vector search with keyword ranking before Groq selects a tool.
+- Built a React and Python chat agent that scopes PayPal tools by permission and combines Voyage 4 vector search with keyword ranking before an LLM selects a tool.
 - Implemented an approval-gated invoice workflow with persistent state, provider status readback and per-request traces for debugging.
 - Evaluated tool retrieval, argument accuracy and action order with labeled queries, Ragas and DeepEval fixture runs.
 
@@ -60,10 +69,10 @@ flowchart TD
 
 | Code | Responsibility |
 | --- | --- |
-| `ui/` and `src/paypal_agent/interfaces/` | React chat, routing lab, catalog ingestion screens and Python entry points |
+| `ui/` and `src/paypal_agent/interfaces/` | React chat, ingestion, Workbench and the FastAPI service |
 | `src/paypal_agent/orchestration/` | Graph state, conditional routing, validation and chat capabilities |
 | `src/paypal_agent/catalog/` and `src/paypal_agent/discovery/` | Postman ingestion, capability registry, ranking and vector storage |
-| `src/paypal_agent/ai/` and `src/paypal_agent/adapters/` | Embeddings, Groq, documentation retrieval and PayPal integration |
+| `src/paypal_agent/ai/` and `src/paypal_agent/adapters/` | Embeddings, LLM clients, documentation retrieval and PayPal integration |
 | `src/paypal_agent/observability/`, `tests/` and `reports/` | Tracing, regression tests and saved evaluation results |
 
 ## Evaluation evidence
@@ -75,7 +84,7 @@ flowchart TD
 | [Ragas operation checks](reports/ragas-operations.json) | Mean tool-call F1 of 1.0 on three expected-call cases, with both no-call cases handled correctly. |
 | [DeepEval trajectory checks](reports/deepeval-trajectory.json) | A scripted fixture scored 1.0 for the approved create → send → read sequence. Reordered, extra, missing and wrong-argument actions scored 0. |
 
-These are saved results for specific benchmarks. Live Groq routing accuracy, hosted latency and a fresh PayPal sandbox run should be verified independently before the interview.
+The Voyage 4 retrieval run ranked the expected tool first in 12 of 13 cases and in the top ten for all 13. A separate GPT-5 Nano planner run with offline embeddings and simulated PayPal execution passed 11 of 13 cases. GPT-5.4 Nano has not been scored on this set.
 
 ## Run Assignment as one service
 
@@ -193,9 +202,19 @@ In **Ingestion → Knowledge base**, select a Markdown, UTF-8 text, or text-base
 
 Ask about the uploaded guide in **Chat** or use `docs --rag`. The next documentation search builds or reuses the knowledge index in the configured vector backend. Uploaded passages join the default project sources. A hosted embedding provider receives the passages it embeds, and the response provider receives the retrieved passages used for the answer.
 
-Run commands from the project root in the virtual environment with the AI extra installed. BAAI/bge-m3 produces 1024-dimensional dense embeddings locally. The first run loads the model from Hugging Face or an existing model directory supplied in `BGE_M3_PATH`. The knowledge index uses the configured vector backend and is keyed by corpus content and embedding configuration. Its corpus includes this README and optionally the original local architecture notes when present.
+Run commands from the project root in the virtual environment with the AI extra installed. Use the following `.env` settings for Voyage 4 and Qdrant:
 
-LangGraph retrieves authorized tool schemas using keyword and BGE-M3 vector search, plans a read or document lookup, and observes each completed action before deciding whether another subgoal needs retrieval. The action limit is three. Tool vectors are stored separately under `.local/tool-index`. The knowledge path retrieves up to three passages with cosine similarity, then passes the question and passages to Groq for a cited answer. Set `GROQ_API_KEY` in the process environment for model-backed commands. The default Groq model ID is `openai/gpt-oss-120b`; override it with `GROQ_MODEL`. The local retrieval evaluation works without a Groq key.
+```dotenv
+VECTOR_BACKEND=qdrant
+EMBEDDING_PROVIDER=openrouter
+EMBEDDING_MODEL=mongodb/voyage-4
+EMBEDDING_DIMENSIONS=1024
+OPENROUTER_API_KEY=<your-key>
+```
+
+The knowledge index is keyed by corpus content and embedding configuration. It includes this README, uploaded documents and the original local architecture notes when available. BGE-M3 is available as the local embedding fallback when no hosted encoder is configured.
+
+LangGraph retrieves authorized tool schemas using keyword search and the configured embeddings. It observes completed actions to decide whether another subgoal needs retrieval, with a limit of three observations. The knowledge path retrieves up to three passages with cosine similarity and sends the question and passages to the configured answer model. For the current Groq planner, set `GROQ_API_KEY`. The default is `openai/gpt-oss-120b`, configurable with `GROQ_MODEL`. Retrieval-only evaluation uses the embedding provider without calling the planner.
 
 ```powershell
 python -m paypal_agent.interfaces.cli docs --rag "How does the system handle an uncertain payment outcome?"
